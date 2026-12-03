@@ -62,7 +62,8 @@ def system_status(request: Request, session: SessionDep) -> dict[str, Any]:
         "recovered_at_startup": {"count": len(st.recovered_runs), "run_ids": st.recovered_runs[:50],
                                  "note": "Runs left QUEUED/RUNNING by a previous process, marked INTERRUPTED"},
         "authentication": (f"HTTP Basic (single shared demo login, user '{st.settings.access_user}'); no per-user accounts or roles"
-                           if st.settings.access_password else "NONE - local development only"),
+                           if st.settings.access_password else ("None: public demo on synthetic data; no user accounts or roles"
+                           if st.settings.environment == "production" else "NONE - local development only")),
         "limits": {"max_upload_mb": st.settings.max_upload_size_mb, "max_pdf_pages": st.settings.max_pdf_pages,
                    "accepted_types": ["application/pdf"]},
         "demo_mode": st.settings.demo_mode,
