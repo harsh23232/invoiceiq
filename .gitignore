@@ -31,3 +31,6 @@ frontend/.env.local
 
 # Local scratch / logs
 *.log
+
+# local helper binaries (cloudflared)
+.tools/
