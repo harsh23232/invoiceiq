@@ -4,7 +4,26 @@ The `Dockerfile` builds the React UI and a Python 3.10 image with Tesseract OCR.
 
 The image never contains the test answer keys (`data/tests`, `demo_inputs/expected_unseen.json` are in `.dockerignore`).
 
-## Option A: Render (Blueprint, recommended)
+## Option 0: Hugging Face Spaces (free, no credit card)
+
+1. Create a free account at huggingface.co. Under **Settings → Access Tokens**, create a **Write** token.
+2. In PowerShell, from the project folder:
+   ```powershell
+   pip install huggingface_hub
+   $env:HF_TOKEN="hf_..."; $env:GEMINI_API_KEY="..."; $env:INVOICEIQ_ACCESS_PASSWORD="..."
+   python scripts/deploy_hf.py
+   ```
+   The script creates a Docker Space, stores the key and password as Space **secrets**, and uploads the git-tracked files. The test answer keys are left out.
+3. Watch the build in the Space's **Logs** tab. It takes about 5–8 minutes.
+4. Open `https://<user>-invoiceiq.hf.space` and log in as `demo` with your password. Use this direct URL rather than the huggingface.co page, which shows the app in a frame.
+
+**Free plan details:**
+- **Hardware:** 2 vCPU and 16 GB RAM.
+- **Sleep:** the Space sleeps after 48 h without visits and wakes on the next visit.
+- **Data:** data resets on restart.
+- **Visibility:** a public Space shows its source files; the app itself is behind the password.
+
+## Option A: Render (Blueprint; needs a card even for the free plan)
 
 1. **Put the project in a GitHub repository.** Private is fine.
    ```powershell

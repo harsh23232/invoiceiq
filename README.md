@@ -1,3 +1,14 @@
+---
+title: InvoiceIQ
+emoji: 🧾
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 8000
+pinned: false
+short_description: Invoice PDF to an explainable AP decision (Zamp PS-1)
+---
+
 # InvoiceIQ
 
 InvoiceIQ is an invoice processing and Accounts Payable automation system, built for Zamp's AI Solutions Analyst case study (PS-1: *Invoice processing — from PDF to decision*).

@@ -22,7 +22,7 @@ COPY data/ data/
 COPY demo_inputs/ demo_inputs/
 COPY reports/ reports/
 COPY --from=ui /ui/dist frontend/dist
-RUN chmod +x scripts/docker-entrypoint.sh && useradd --create-home --uid 10001 app && mkdir -p storage && chown -R app /app/storage
+RUN chmod +x scripts/docker-entrypoint.sh && useradd --create-home --uid 1000 app && mkdir -p storage && chown -R app /app/storage
 USER app
 # production: no CORS (same origin), demo reset refused. Secrets (API keys, access password) come from the host.
 ENV INVOICEIQ_ENVIRONMENT=production INVOICEIQ_LOG_LEVEL=INFO PORT=8000
