@@ -1,0 +1,29 @@
+{
+  "generated_by": "scripts/generate_dataset.py",
+  "as_of_date": "2026-11-28",
+  "sha256": {
+    "invoices/inv_01_acme.pdf": "96970748896a1c8b77fcb482480a3a44c76ca80da319090b1b992b57438675b5",
+    "invoices/inv_02_cloudnine.pdf": "db10d818df3ad88647fbabd489a80e25951186c8b8b5d7247b3c4c2c7e4feab2",
+    "invoices/inv_03_deccan.pdf": "e86d48f86fa758f40b5e72dcedcb7035c018508be3f5eb4b5887647599c94421",
+    "invoices/inv_04_brightpath.pdf": "8928b49d58418cd119d48227e6774524b9c77bdbf778c111d68ecb77aac61847",
+    "invoices/inv_05_acme.pdf": "4ac2c08d293a035867289e89b9da85a021e3d67ebaaafbbf398895459abd970b",
+    "invoices/inv_06_evergreen.pdf": "9ed84d1fb1471dd66e8d16f6b885585b72df3af133b0b0240ec2746b4549ba6f",
+    "invoices/inv_07_deccan.pdf": "d51948c300feb1d4680aaa399a6db5f22b4cce45611d3e797f0e1cb1055aa85c",
+    "invoices/inv_08_zenith.pdf": "53ed51ae23d151a77e77e443f1e1c81f854d2ad55b7f2c5f3c242f19125f620b",
+    "invoices/inv_09_cloudnine.pdf": "8a387ac61c9f7a4437518825da7923958f94c91e4743802a67d92c22580c8b0a",
+    "invoices/inv_10_acme.pdf": "94435d6863bcbf2bdddaaf0c1ff531c4f2b1c4ee4763df1a8b83b8cba8f6979f",
+    "invoices/inv_11_cloudnine.pdf": "7e757ba9af94d54cd59a39a22457c5c9ccda14a705de76b9ab57cd876ef26581",
+    "invoices/inv_12_acme.pdf": "a43d49a0d803b4fe095ba79dfd9da596a9a030a34833018d3605f54cf67caa4f",
+    "invoices/inv_13_brightpath.pdf": "618eb93e3cb4d5eec821a2786866af9021e2b4eefcda064d44e9f4d6465186f3",
+    "invoices/inv_14_fortline.pdf": "97e67bacc5f17a9a7d4670b9f6f28a04ce3dc7edc18efd656f09a5fad192db98",
+    "invoices/inv_15_deccan.pdf": "52b6a7a2c9a83466d45b6ce928677de752b5b483f6089a4a357274f7af35a2b7",
+    "invoices/inv_16_evergreen.pdf": "b9ac7968196c7a171c3f646c99f432e5dc2b8a86f91f849b632296f7baed0987",
+    "invoices/resubmissions/inv_10_acme_resubmitted.pdf": "d98d5293b275c799bec4419cc8726227480480aa7cc6cd3f1488a9e3362ddab8",
+    "master/ap_policy.json": "faa2dbdf44b9e06083544012db95b8d0bead95776479dc20b5b9775bbe39c194",
+    "master/invoice_history.csv": "fb1b139b646d93c1d4ae705c7ea4ec17b4841ce02785e32225b3504420a8fa80",
+    "master/invoice_history_lines.csv": "019e8d45b13e90548e3f8597607cb1452b9b32a360f94c4a00fe527cc708601d",
+    "master/po_lines.csv": "858bdbf55e7436164bc17e7674a6f41b7bbaab30a5b2577c6681033989a94e37",
+    "master/purchase_orders.csv": "dd26de91dba5509fa212e755ac80fb6644a0717edf92399cdf828e9513e80ff1",
+    "master/vendors.csv": "23ae82ef3d92cbf6deee203ee727115cc7aff9470672a551fdbbbd541f91f902"
+  }
+}

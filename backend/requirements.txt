@@ -1,0 +1,27 @@
+# InvoiceIQ backend (Python 3.10+). Versions verified on Windows 11 / Python 3.10.
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+pydantic>=2.7,<3.0
+pydantic-settings>=2.3,<3.0
+SQLAlchemy>=2.0.30,<2.1
+python-dotenv>=1.0,<2.0
+python-multipart>=0.0.9          # multipart/form-data uploads (Phase 2)
+
+# document processing & OCR (Phase 2)
+pymupdf>=1.24
+pytesseract>=0.3.10,<0.4         # also needs the Tesseract EXECUTABLE (see README)
+# Install ONE OpenCV wheel only - opencv-python / -headless / -contrib all provide `cv2` and
+# overwrite each other. contrib is a superset; pinned to the tested 4.x line.
+opencv-contrib-python>=4.8,<5
+numpy>=1.24
+Pillow>=10.0
+
+# structured extraction & matching (Phases 3-5). LLM APIs are called over REST with httpx (no SDKs).
+rapidfuzz>=3.0,<4.0
+httpx>=0.27,<1.0
+
+# testing
+pytest>=8.0,<9.0
+
+# dataset scripts (scripts/generate_dataset.py, scripts/validate_dataset.py)
+reportlab>=4.0

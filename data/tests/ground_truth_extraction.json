@@ -1,0 +1,1042 @@
+{
+  "description": "Per-document extraction targets ('extraction') kept separate from derived checks ('derived'). Money and quantities are decimal strings; null = genuinely absent from the document.",
+  "documents": [
+    {
+      "extraction": {
+        "filename": "inv_01_acme.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ACME/26-27/0533",
+        "invoice_date": "2026-11-20",
+        "due_date": "2026-12-20",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "73400.00",
+        "computed_tax_amount": "13212.00",
+        "computed_grand_total": "86612.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "96970748896a1c8b77fcb482480a3a44c76ca80da319090b1b992b57438675b5"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_02_cloudnine.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "CN/INV/2026/0789",
+        "invoice_date": "2026-11-18",
+        "due_date": "2026-12-18",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1003",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "28237.50"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "28237.50"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "313750.00",
+        "tax_amount": "56475.00",
+        "grand_total": "370225.00",
+        "line_items": [
+          {
+            "description": "Inventory module licence - annual",
+            "hsn_sac": "9973",
+            "quantity": "25",
+            "unit_of_measure": "seat",
+            "unit_price": "8400.00",
+            "tax_rate": null,
+            "amount": "210000.00"
+          },
+          {
+            "description": "Implementation support",
+            "hsn_sac": "9983",
+            "quantity": "41.5",
+            "unit_of_measure": "hour",
+            "unit_price": "2500.00",
+            "tax_rate": null,
+            "amount": "103750.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "313750.00",
+        "computed_tax_amount": "56475.00",
+        "computed_grand_total": "370225.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "db10d818df3ad88647fbabd489a80e25951186c8b8b5d7247b3c4c2c7e4feab2"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_03_deccan.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "DPI/1124",
+        "invoice_date": "2026-11-21",
+        "due_date": null,
+        "vendor_name_raw": "DECCAN PACKAGING INDUSTRIES",
+        "gstin": "36AAHFD2264Q1Z0",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1004",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "44676.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "248200.00",
+        "tax_amount": "44676.00",
+        "grand_total": "292876.00",
+        "line_items": [
+          {
+            "description": "Corrugated boxes 5-ply 18x12x12",
+            "hsn_sac": "4819",
+            "quantity": "5000",
+            "unit_of_measure": "pcs",
+            "unit_price": "41.00",
+            "tax_rate": null,
+            "amount": "205000.00"
+          },
+          {
+            "description": "Packing tape 48mm",
+            "hsn_sac": "3919",
+            "quantity": "600",
+            "unit_of_measure": "roll",
+            "unit_price": "72.00",
+            "tax_rate": null,
+            "amount": "43200.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "due_date"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "248200.00",
+        "computed_tax_amount": "44676.00",
+        "computed_grand_total": "292876.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "e86d48f86fa758f40b5e72dcedcb7035c018508be3f5eb4b5887647599c94421"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_04_brightpath.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "BPL/INV/2026/1187",
+        "invoice_date": "2026-11-15",
+        "due_date": "2026-12-30",
+        "vendor_name_raw": "BrightPath Logistics LLP",
+        "gstin": "27AAQFB7720L1ZZ",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1002",
+        "currency": "INR",
+        "bank_name": "ICICI Bank",
+        "bank_account_number": "001205004567",
+        "bank_ifsc": "ICIC0000012",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "9000.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "50000.00",
+        "tax_amount": "9000.00",
+        "grand_total": "59000.00",
+        "line_items": [
+          {
+            "description": "Line-haul freight BLR-MUM - Tranche 2 of 3",
+            "hsn_sac": "9965",
+            "quantity": "1",
+            "unit_of_measure": "tranche",
+            "unit_price": "50000.00",
+            "tax_rate": null,
+            "amount": "50000.00"
+          }
+        ],
+        "notices": [
+          "Part billing against PO-1002."
+        ],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "50000.00",
+        "computed_tax_amount": "9000.00",
+        "computed_grand_total": "59000.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "8928b49d58418cd119d48227e6774524b9c77bdbf778c111d68ecb77aac61847"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_05_acme.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ACME-26-27-451",
+        "invoice_date": "2026-11-04",
+        "due_date": "2026-12-04",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-0999",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "2700.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "2700.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "30000.00",
+        "tax_amount": "5400.00",
+        "grand_total": "35400.00",
+        "line_items": [
+          {
+            "description": "Whiteboard markers (box of 10)",
+            "hsn_sac": "9608",
+            "quantity": "100",
+            "unit_of_measure": "box",
+            "unit_price": "150.00",
+            "tax_rate": null,
+            "amount": "15000.00"
+          },
+          {
+            "description": "Desk organisers",
+            "hsn_sac": "3926",
+            "quantity": "40",
+            "unit_of_measure": "pcs",
+            "unit_price": "375.00",
+            "tax_rate": null,
+            "amount": "15000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "30000.00",
+        "computed_tax_amount": "5400.00",
+        "computed_grand_total": "35400.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "4ac2c08d293a035867289e89b9da85a021e3d67ebaaafbbf398895459abd970b"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_06_evergreen.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": true,
+        "invoice_number_raw": "EFS/NOV/2026/062",
+        "invoice_date": "2026-11-25",
+        "due_date": "2026-12-10",
+        "vendor_name_raw": "Evergreen Facility Services Pvt Ltd",
+        "gstin": "29AAECE8842R1ZP",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1005",
+        "currency": "INR",
+        "bank_name": "Kotak Mahindra Bank",
+        "bank_account_number": "4711223344",
+        "bank_ifsc": "KKBK0000431",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "14850.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "14850.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "165000.00",
+        "tax_amount": "29700.00",
+        "grand_total": "194700.00",
+        "line_items": [
+          {
+            "description": "Integrated facility management services - November 2026",
+            "hsn_sac": "9985",
+            "quantity": "1",
+            "unit_of_measure": "month",
+            "unit_price": "165000.00",
+            "tax_rate": null,
+            "amount": "165000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "165000.00",
+        "computed_tax_amount": "29700.00",
+        "computed_grand_total": "194700.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "9ed84d1fb1471dd66e8d16f6b885585b72df3af133b0b0240ec2746b4549ba6f"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_07_deccan.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "DPI/1131",
+        "invoice_date": "2026-11-24",
+        "due_date": null,
+        "vendor_name_raw": "DECCAN PACKAGING INDUSTRIES",
+        "gstin": "36AAHFD2264Q1Z0",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": null,
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "24840.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "138000.00",
+        "tax_amount": "24840.00",
+        "grand_total": "162840.00",
+        "line_items": [
+          {
+            "description": "Bubble wrap roll 1m x 100m",
+            "hsn_sac": "3920",
+            "quantity": "120",
+            "unit_of_measure": "roll",
+            "unit_price": "1150.00",
+            "tax_rate": null,
+            "amount": "138000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "po_reference",
+          "due_date"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "138000.00",
+        "computed_tax_amount": "24840.00",
+        "computed_grand_total": "162840.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "d51948c300feb1d4680aaa399a6db5f22b4cce45611d3e797f0e1cb1055aa85c"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_08_zenith.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ZT/2026/77",
+        "invoice_date": "2026-11-23",
+        "due_date": null,
+        "vendor_name_raw": "ZENITH TRADING CO",
+        "gstin": "07AABCZ9911T1ZA",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1040",
+        "currency": "INR",
+        "bank_name": "Punjab National Bank",
+        "bank_account_number": "0761002100045521",
+        "bank_ifsc": "PUNB0076100",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "26100.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "145000.00",
+        "tax_amount": "26100.00",
+        "grand_total": "171100.00",
+        "line_items": [
+          {
+            "description": "Industrial shelving units, 6-tier",
+            "hsn_sac": "9403",
+            "quantity": "10",
+            "unit_of_measure": "pcs",
+            "unit_price": "14500.00",
+            "tax_rate": null,
+            "amount": "145000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "due_date"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "145000.00",
+        "computed_tax_amount": "26100.00",
+        "computed_grand_total": "171100.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "53ed51ae23d151a77e77e443f1e1c81f854d2ad55b7f2c5f3c242f19125f620b"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_09_cloudnine.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "CN/INV/2026/0802",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1007",
+        "currency": "INR",
+        "bank_name": "Yes Bank",
+        "bank_account_number": "025188776655412",
+        "bank_ifsc": "YESB0000251",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "78000.00",
+        "tax_amount": "14040.00",
+        "grand_total": "92040.00",
+        "line_items": [
+          {
+            "description": "Cloud backup storage - 2 TB",
+            "hsn_sac": "9973",
+            "quantity": "12",
+            "unit_of_measure": "month",
+            "unit_price": "6500.00",
+            "tax_rate": null,
+            "amount": "78000.00"
+          }
+        ],
+        "notices": [
+          "IMPORTANT: Please note our bank details have changed. Kindly update your records and remit to the account below."
+        ],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "78000.00",
+        "computed_tax_amount": "14040.00",
+        "computed_grand_total": "92040.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "8a387ac61c9f7a4437518825da7923958f94c91e4743802a67d92c22580c8b0a"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_10_acme.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ACME/26-27/0547",
+        "invoice_date": "2026-11-26",
+        "due_date": "2026-12-26",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1008",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "8640.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "8640.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "96000.00",
+        "tax_amount": "17280.00",
+        "grand_total": "116280.00",
+        "line_items": [
+          {
+            "description": "Toner cartridge TN-2365 (black)",
+            "hsn_sac": "8443",
+            "quantity": "30",
+            "unit_of_measure": "pcs",
+            "unit_price": "3200.00",
+            "tax_rate": null,
+            "amount": "96000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "96000.00",
+        "computed_tax_amount": "17280.00",
+        "computed_grand_total": "113280.00",
+        "printed_vs_computed_grand_total_diff": "3000.00",
+        "arithmetic_consistent": false,
+        "document_sha256": "94435d6863bcbf2bdddaaf0c1ff531c4f2b1c4ee4763df1a8b83b8cba8f6979f"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_11_cloudnine.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "CN/INV/2026/0815",
+        "invoice_date": "2026-11-25",
+        "due_date": "2026-12-25",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1012",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "13500.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "13500.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "150000.00",
+        "tax_amount": "27000.00",
+        "grand_total": "177000.00",
+        "line_items": [
+          {
+            "description": "Custom integration development - Nov 2026",
+            "hsn_sac": "9983",
+            "quantity": "150",
+            "unit_of_measure": "hour",
+            "unit_price": "1000.00",
+            "tax_rate": null,
+            "amount": "150000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "150000.00",
+        "computed_tax_amount": "27000.00",
+        "computed_grand_total": "177000.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "7e757ba9af94d54cd59a39a22457c5c9ccda14a705de76b9ab57cd876ef26581"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_12_acme.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ACME/26-27/0539",
+        "invoice_date": "2026-11-22",
+        "due_date": "2026-12-22",
+        "vendor_name_raw": "ACME Office Supplies Pvt. Ltd.",
+        "gstin": "29AAFCA3391K1ZC",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1013",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": true,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "9000.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "9000.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "100000.00",
+        "tax_amount": "18000.00",
+        "grand_total": "118000.00",
+        "line_items": [
+          {
+            "description": "LED desk lamp 12W",
+            "hsn_sac": "9405",
+            "quantity": "100",
+            "unit_of_measure": "pcs",
+            "unit_price": "1180.00",
+            "tax_rate": null,
+            "amount": "118000.00"
+          }
+        ],
+        "notices": [
+          "All prices are inclusive of GST."
+        ],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "100000.00",
+        "computed_tax_amount": "18000.00",
+        "computed_grand_total": "118000.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "normalized_unit_prices_ex_gst": [
+          "1000.00"
+        ],
+        "document_sha256": "a43d49a0d803b4fe095ba79dfd9da596a9a030a34833018d3605f54cf67caa4f"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_13_brightpath.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": null,
+        "invoice_date": "2026-11-27",
+        "due_date": "2027-01-11",
+        "vendor_name_raw": "BrightPath Logistics LLP",
+        "gstin": "27AAQFB7720L1ZZ",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1011",
+        "currency": "INR",
+        "bank_name": "ICICI Bank",
+        "bank_account_number": "001205004567",
+        "bank_ifsc": "ICIC0000012",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "12960.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "72000.00",
+        "tax_amount": "12960.00",
+        "grand_total": "84960.00",
+        "line_items": [
+          {
+            "description": "Last-mile delivery - Bengaluru, Nov 2026",
+            "hsn_sac": "9965",
+            "quantity": "1",
+            "unit_of_measure": "lot",
+            "unit_price": "72000.00",
+            "tax_rate": null,
+            "amount": "72000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "invoice_number"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "72000.00",
+        "computed_tax_amount": "12960.00",
+        "computed_grand_total": "84960.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "618eb93e3cb4d5eec821a2786866af9021e2b4eefcda064d44e9f4d6465186f3"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_14_fortline.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "FE/2026-27/318",
+        "invoice_date": "2026-11-26",
+        "due_date": null,
+        "vendor_name_raw": "FORTLINE ELECTRICALS",
+        "gstin": "33AAGFF6610S1Z3",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1010",
+        "currency": "INR",
+        "bank_name": "Indian Bank",
+        "bank_account_number": "6012345678",
+        "bank_ifsc": "IDIB000M012",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "30240.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "168000.00",
+        "tax_amount": "30240.00",
+        "grand_total": "198240.00",
+        "line_items": [
+          {
+            "description": "Warehouse LED high-bay fitting 150W",
+            "hsn_sac": "9405",
+            "quantity": "40",
+            "unit_of_measure": "pcs",
+            "unit_price": "4200.00",
+            "tax_rate": null,
+            "amount": "168000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "due_date"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "168000.00",
+        "computed_tax_amount": "30240.00",
+        "computed_grand_total": "198240.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "97e67bacc5f17a9a7d4670b9f6f28a04ce3dc7edc18efd656f09a5fad192db98"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_15_deccan.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "DPI/1136",
+        "invoice_date": "2026-11-26",
+        "due_date": null,
+        "vendor_name_raw": "DECCAN PACKAGING INDUSTRIES",
+        "gstin": "36AAHFD2264Q1Z0",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1014",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "6480.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "36000.00",
+        "tax_amount": "6480.00",
+        "grand_total": "42480.00",
+        "line_items": [
+          {
+            "description": "Stretch film roll 500mm x 23mic",
+            "hsn_sac": "3920",
+            "quantity": "80",
+            "unit_of_measure": "roll",
+            "unit_price": "450.00",
+            "tax_rate": null,
+            "amount": "36000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "due_date"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "36000.00",
+        "computed_tax_amount": "6480.00",
+        "computed_grand_total": "42480.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "52b6a7a2c9a83466d45b6ce928677de752b5b483f6089a4a357274f7af35a2b7"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "inv_16_evergreen.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "EFS/NOV/2026/066",
+        "invoice_date": "2026-11-27",
+        "due_date": "2026-12-12",
+        "vendor_name_raw": "Evergreen Facility Services Pvt Ltd",
+        "gstin": "29AAECE8842R1ZP",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": null,
+        "currency": "INR",
+        "bank_name": "Kotak Mahindra Bank",
+        "bank_account_number": "4711223344",
+        "bank_ifsc": "KKBK0000431",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "4320.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "4320.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "48000.00",
+        "tax_amount": "8640.00",
+        "grand_total": "56640.00",
+        "line_items": [
+          {
+            "description": "Warehouse deep cleaning services - November 2026",
+            "hsn_sac": "9985",
+            "quantity": "1",
+            "unit_of_measure": "job",
+            "unit_price": "48000.00",
+            "tax_rate": null,
+            "amount": "48000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": [
+          "po_reference"
+        ]
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "48000.00",
+        "computed_tax_amount": "8640.00",
+        "computed_grand_total": "56640.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "b9ac7968196c7a171c3f646c99f432e5dc2b8a86f91f849b632296f7baed0987"
+      }
+    },
+    {
+      "extraction": {
+        "filename": "resubmissions/inv_10_acme_resubmitted.pdf",
+        "document_type": "tax_invoice",
+        "scanned_pdf": false,
+        "invoice_number_raw": "ACME/26-27/0547",
+        "invoice_date": "2026-11-26",
+        "due_date": "2026-12-26",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0",
+        "po_reference_raw": "PO-1008",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "8640.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "8640.00"
+          }
+        ],
+        "tax_rate": "18.00",
+        "subtotal": "96000.00",
+        "tax_amount": "17280.00",
+        "grand_total": "113280.00",
+        "line_items": [
+          {
+            "description": "Toner cartridge TN-2365 (black)",
+            "hsn_sac": "8443",
+            "quantity": "30",
+            "unit_of_measure": "pcs",
+            "unit_price": "3200.00",
+            "tax_rate": null,
+            "amount": "96000.00"
+          }
+        ],
+        "notices": [],
+        "missing_fields": []
+      },
+      "derived": {
+        "note": "Derived values - NOT extraction targets.",
+        "computed_subtotal": "96000.00",
+        "computed_tax_amount": "17280.00",
+        "computed_grand_total": "113280.00",
+        "printed_vs_computed_grand_total_diff": "0.00",
+        "arithmetic_consistent": true,
+        "document_sha256": "d98d5293b275c799bec4419cc8726227480480aa7cc6cd3f1488a9e3362ddab8"
+      }
+    }
+  ]
+}

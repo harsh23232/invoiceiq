@@ -1,0 +1,431 @@
+{
+  "policy_version": "2.0.0",
+  "disclaimer": "Synthetic AP policy for a case-study dataset. Values are proposed company policy for Kestrel Home Retail (fictional), not universal accounting or tax rules.",
+  "as_of_date": "2026-11-28",
+  "scope": {
+    "matching": "two-way (invoice vs PO); no goods-receipt / three-way match",
+    "currency": "INR only",
+    "payments": "no payment execution",
+    "gst_registration": "structural GSTIN checks only; no GSTN portal lookup"
+  },
+  "buyer": {
+    "name": "Kestrel Home Retail Pvt Ltd",
+    "address": [
+      "4th Floor, Prestige Meridian, MG Road",
+      "Bengaluru, Karnataka 560001"
+    ],
+    "state_code": "29",
+    "state": "Karnataka",
+    "gstin": "29AAKCK4821M1Z0"
+  },
+  "currency": "INR",
+  "authorization_basis": "PO subtotal excluding GST. GST is validated separately and never consumes PO authorisation.",
+  "mandatory_fields": {
+    "fields": [
+      "invoice_number",
+      "invoice_date",
+      "vendor_identity",
+      "currency",
+      "grand_total"
+    ],
+    "vendor_identity": "vendor name OR GSTIN must be present",
+    "on_missing": "HOLD",
+    "codes": {
+      "invoice_number": "MISSING_INVOICE_NUMBER",
+      "invoice_date": "MISSING_INVOICE_DATE",
+      "grand_total": "MISSING_GRAND_TOTAL",
+      "currency": "MISSING_CURRENCY",
+      "vendor_identity": "MISSING_VENDOR_IDENTITY"
+    },
+    "po_reference": "NOT mandatory. Missing PO -> MISSING_PO_REFERENCE (HOLD) with candidate PO suggestion(s); never treated like a missing invoice number."
+  },
+  "extraction": {
+    "min_field_confidence": "0.90",
+    "critical_fields": [
+      "invoice_number",
+      "invoice_date",
+      "gstin",
+      "po_reference",
+      "subtotal",
+      "tax_amount",
+      "grand_total",
+      "bank_account_number",
+      "bank_ifsc",
+      "line_items"
+    ],
+    "on_low_confidence": "LOW_EXTRACTION_CONFIDENCE (HOLD); a human verifies the field",
+    "note": "Confidence is produced by the extraction step; ground-truth documents are assumed fully legible unless a fixture supplies field_confidence."
+  },
+  "tolerances": {
+    "boundary_rule": "All limits are inclusive: a variance exactly equal to a limit PASSES.",
+    "unit_price": {
+      "max_pct": "2.00",
+      "max_abs_impact_inr": "10000.00",
+      "formula": "per matched line: pct = |inv_unit_price_ex_gst - po_unit_price| / po_unit_price * 100; impact = |inv_unit_price_ex_gst - po_unit_price| * billed_qty. PASS iff pct <= 2.00 AND impact <= 10000.00",
+      "code": "UNIT_PRICE_MISMATCH"
+    },
+    "quantity": {
+      "max_cumulative_overage_pct": "5.00",
+      "formula": "per matched line: cumulative = previously_billed_qty + billed_qty; PASS iff cumulative <= ordered_qty * 1.05. Reported variance = max(0, cumulative - ordered) / ordered * 100",
+      "note": "Applied cumulatively, never per invoice, so the 5% can be used only once.",
+      "code": "QUANTITY_EXCEEDED"
+    },
+    "invoice_amount": {
+      "max_pct": "2.00",
+      "max_abs_inr": "10000.00",
+      "formula": "expected = sum(billed_qty * po_unit_price) over matched lines (header: remaining PO subtotal for bundled); variance = inv_subtotal_ex_gst - expected; PASS iff |variance| <= min(2% of expected, 10000.00)",
+      "note": "Partial invoices are compared with the quantities they bill, never with the full PO.",
+      "code": "AMOUNT_VARIANCE_EXCEEDED"
+    },
+    "cumulative_po_amount": {
+      "formula": "PASS iff amount_already_billed + inv_subtotal_ex_gst <= po_subtotal + min(2% of po_subtotal, 10000.00)",
+      "note": "One tolerance band per PO lifetime: cumulative billing may exceed the original authorisation by at most this band in total, across all invoices.",
+      "code": "PO_BALANCE_EXCEEDED"
+    },
+    "arithmetic_rounding_inr": "1.00",
+    "arithmetic_checks": [
+      "qty x unit_price vs line amount",
+      "sum(lines) vs subtotal (or vs grand total when tax-inclusive)",
+      "subtotal + tax vs grand total",
+      "each GST component vs rate x taxable value"
+    ],
+    "reported_metrics": {
+      "quantity_variance_percent": "max over matched lines of cumulative overage %",
+      "unit_price_variance_percent": "max over matched lines of |unit price variance| %",
+      "amount_variance_percent": "(inv_subtotal - expected) / expected * 100",
+      "authorization_overrun_percent": "max(0, billed_before + inv_subtotal - po_subtotal) / po_subtotal * 100"
+    }
+  },
+  "partial_billing": {
+    "rule": "If after this invoice any PO line remains under-billed the invoice is partial. Allowed only when partial_billing_allowed=true, else PARTIAL_BILLING_NOT_ALLOWED.",
+    "balance_consumption": {
+      "consuming_statuses": [
+        "APPROVED",
+        "PAID"
+      ],
+      "non_consuming_statuses": [
+        "HOLD",
+        "REJECTED"
+      ],
+      "note": "One history row per invoice; APPROVED -> PAID updates the status in place, so it is never counted twice."
+    },
+    "available_balance": "po_subtotal - amount_already_billed for OPEN / PARTIALLY_BILLED / ON_HOLD; 0.00 for CLOSED / CANCELLED (closure withdraws remaining authorisation).",
+    "status_after_approval": "CLOSED when every line's cumulative billed qty >= ordered qty, else PARTIALLY_BILLED."
+  },
+  "tax": {
+    "standard_rate_pct": "18.00",
+    "intra_state": "vendor state_code == buyer state_code (29): CGST 9% + SGST 9%",
+    "inter_state": "otherwise IGST 18%",
+    "exclusive": "Line prices exclude GST; tax added below subtotal.",
+    "inclusive": "If the invoice states prices include GST: taxable_value = gross / 1.18 (rounded half-up to paise); normalised unit price = printed price / 1.18. Match on normalised values; emit TAX_INCLUSIVE_NORMALIZED (APPROVE_WITH_NOTE) so AP books the taxable value, not the gross.",
+    "rounding_tolerance_inr": "1.00",
+    "unresolved": "No GST shown and no inclusive statement -> TAX_UNRESOLVED (HOLD).",
+    "codes": [
+      "TAX_TYPE_MISMATCH",
+      "TAX_AMOUNT_MISMATCH",
+      "TAX_UNRESOLVED",
+      "TAX_INCLUSIVE_NORMALIZED"
+    ]
+  },
+  "vendor_validation": {
+    "resolution": "1) GSTIN exact match (only if structurally valid) 2) normalised legal name / alias match (lowercase, punctuation removed).",
+    "approved_vendor": "continue",
+    "unknown_vendor": "REJECT (UNKNOWN_VENDOR) - route to Procurement for onboarding if genuine",
+    "blocked_vendor": "REJECT (VENDOR_BLOCKED)",
+    "invalid_gstin": "HOLD (INVALID_GSTIN) - could be a typo/OCR error; vendor must confirm",
+    "conflicting_identity": "HOLD (VENDOR_IDENTITY_CONFLICT)",
+    "changed_bank_details": "HOLD (BANK_DETAILS_CHANGED). An invoice NEVER updates vendor master bank data; verify by call-back to the contact already on file.",
+    "dependent_checks_skipped_when_vendor_unresolved": [
+      "bank_details",
+      "duplicate_detection",
+      "po_vendor_ownership",
+      "tax_type",
+      "line_matching_and_tolerances"
+    ],
+    "gstin_note": "A valid check character proves format only, not live GST registration."
+  },
+  "po_validation": {
+    "OPEN": "continue",
+    "PARTIALLY_BILLED": "continue; validate remaining amount and quantities",
+    "ON_HOLD": "HOLD (PO_ON_HOLD); matching still evaluated and recorded",
+    "CLOSED": "REJECT (PO_CLOSED); balance/tolerance checks not evaluated",
+    "CANCELLED": "REJECT (PO_CANCELLED); balance/tolerance checks not evaluated",
+    "explicit_nonexistent_po": "REJECT (PO_NOT_FOUND)",
+    "po_of_other_vendor": "HOLD (PO_VENDOR_MISMATCH); line checks not evaluated",
+    "currency_mismatch": "HOLD (CURRENCY_MISMATCH); amount checks not evaluated",
+    "cumulative_overbilling": "HOLD (PO_BALANCE_EXCEEDED / QUANTITY_EXCEEDED)"
+  },
+  "po_matching_without_reference": {
+    "candidate_rule": "same resolved vendor, po_status in OPEN/PARTIALLY_BILLED, every invoice line description matches a PO line (token overlap >= 0.5 after removing stop-words, numbers, months and years), and invoice subtotal <= available balance + cumulative tolerance.",
+    "one_candidate": "HOLD (MISSING_PO_REFERENCE) with the single suggested PO",
+    "multiple_candidates": "HOLD (AMBIGUOUS_PO_MATCH + MISSING_PO_REFERENCE) listing every candidate; never pick arbitrarily",
+    "no_candidate": "HOLD (MISSING_PO_REFERENCE) with no suggestion",
+    "token_overlap": "|A n B| / min(|A|, |B|)",
+    "stop_words": [
+      "services",
+      "service",
+      "of",
+      "and",
+      "the",
+      "for",
+      "to",
+      "per",
+      "x"
+    ]
+  },
+  "duplicate_detection": {
+    "scope": "same resolved vendor_id only - identical numbers from different vendors never collide",
+    "normalisation": "uppercase; split on any non-alphanumeric character; strip leading zeros from purely numeric tokens; join with '-'. 'ACME/26-27/0451' == 'ACME-26-27-451' -> 'ACME-26-27-451'. Mixed tokens such as 'INV0451' are not altered (avoids over-merging).",
+    "exact_document_hash": "sha256 of the PDF bytes equal to an APPROVED/PAID history row -> DUPLICATE_INVOICE regardless of extracted fields",
+    "confirmed_duplicate": "normalised number equal AND invoice_date equal AND |grand total difference| <= 1.00 against an APPROVED/PAID row -> DUPLICATE_INVOICE (REJECT)",
+    "suspected_duplicate": "normalised number equal but date or amount differ -> SUSPECTED_DUPLICATE (HOLD)",
+    "corrected_resubmission": "normalised number equal to a HOLD or REJECTED row (and no APPROVED/PAID row) -> CORRECTED_RESUBMISSION (note); validated fully; prior row kept and linked as superseded",
+    "missing_invoice_number": "number-based check impossible; only the hash check runs",
+    "window_days": 365
+  },
+  "bundled_invoices": {
+    "applies_when": "invoice has exactly one line, the PO has more than one line, and no line-level match is possible",
+    "all_required": [
+      "vendor resolved, ACTIVE and owns the PO",
+      "PO status OPEN or PARTIALLY_BILLED; currency equal",
+      "description names a scope alias that covers every remaining PO line's item_code",
+      "service period (month + year) in the description equals the PO lines' period",
+      "HSN/SAC equal to every PO line's HSN/SAC",
+      "invoice subtotal equals remaining PO subtotal within the rounding tolerance (no price tolerance)",
+      "tax and arithmetic checks pass; extraction confidence >= threshold"
+    ],
+    "scope_aliases": {
+      "facility management": [
+        "SVC-HOUSEKEEPING",
+        "SVC-SECURITY",
+        "SVC-PANTRY"
+      ],
+      "integrated facility": [
+        "SVC-HOUSEKEEPING",
+        "SVC-SECURITY",
+        "SVC-PANTRY"
+      ]
+    },
+    "pass": "APPROVE_WITH_NOTE (BUNDLED_SCOPE_MATCH)",
+    "fail": "HOLD (BUNDLED_SCOPE_UNVERIFIED)"
+  },
+  "approval_limits": {
+    "auto_approve_max_grand_total_inr": "1000000.00",
+    "above_limit": "HOLD (APPROVAL_LIMIT_EXCEEDED) -> Finance Controller",
+    "note": "Raised from 5,00,000 in policy v1 so that legitimate mid-size POs used by the Rs 10,000 boundary fixtures are not also caught by the approval limit."
+  },
+  "decision_priority": [
+    "REJECT",
+    "HOLD",
+    "APPROVE_WITH_NOTE",
+    "APPROVE"
+  ],
+  "decision_rules": {
+    "final_decision": "highest-severity reason code present",
+    "primary_reason": "first code in reason_codes order among those of the final severity",
+    "record_all": "every detected failure is recorded even when a higher-priority one decides",
+    "pass_codes": "ALL_CHECKS_PASSED / VALID_PARTIAL_INVOICE appear only when no other code is present"
+  },
+  "reason_codes": [
+    {
+      "code": "DUPLICATE_INVOICE",
+      "severity": "REJECT",
+      "description": "Same vendor + normalised invoice number already APPROVED/PAID with matching date and total (or identical document hash)."
+    },
+    {
+      "code": "VENDOR_BLOCKED",
+      "severity": "REJECT",
+      "description": "Vendor exists in master but vendor_status is BLOCKED."
+    },
+    {
+      "code": "UNKNOWN_VENDOR",
+      "severity": "REJECT",
+      "description": "Neither GSTIN nor normalised name/alias matches the vendor master."
+    },
+    {
+      "code": "PO_NOT_FOUND",
+      "severity": "REJECT",
+      "description": "Invoice cites a PO number that does not exist."
+    },
+    {
+      "code": "PO_CANCELLED",
+      "severity": "REJECT",
+      "description": "Referenced PO is CANCELLED."
+    },
+    {
+      "code": "PO_CLOSED",
+      "severity": "REJECT",
+      "description": "Referenced PO is CLOSED (fully billed or short-closed); no authorisation remains."
+    },
+    {
+      "code": "LOW_EXTRACTION_CONFIDENCE",
+      "severity": "HOLD",
+      "description": "A critical field was extracted below the confidence threshold."
+    },
+    {
+      "code": "MISSING_INVOICE_NUMBER",
+      "severity": "HOLD",
+      "description": "Mandatory field invoice number is absent."
+    },
+    {
+      "code": "MISSING_INVOICE_DATE",
+      "severity": "HOLD",
+      "description": "Mandatory field invoice date is absent."
+    },
+    {
+      "code": "MISSING_GRAND_TOTAL",
+      "severity": "HOLD",
+      "description": "Mandatory field grand total is absent."
+    },
+    {
+      "code": "MISSING_CURRENCY",
+      "severity": "HOLD",
+      "description": "Mandatory field currency is absent."
+    },
+    {
+      "code": "MISSING_VENDOR_IDENTITY",
+      "severity": "HOLD",
+      "description": "Neither vendor name nor GSTIN present."
+    },
+    {
+      "code": "SUSPECTED_DUPLICATE",
+      "severity": "HOLD",
+      "description": "Normalised number matches an APPROVED/PAID invoice of the same vendor but date or amount differ."
+    },
+    {
+      "code": "BANK_DETAILS_CHANGED",
+      "severity": "HOLD",
+      "description": "Bank account / IFSC on invoice differ from the verified vendor master."
+    },
+    {
+      "code": "VENDOR_IDENTITY_CONFLICT",
+      "severity": "HOLD",
+      "description": "GSTIN and name resolve to different vendors, or a valid GSTIN differs from the name-matched vendor's GSTIN."
+    },
+    {
+      "code": "INVALID_GSTIN",
+      "severity": "HOLD",
+      "description": "GSTIN fails format or check-character validation."
+    },
+    {
+      "code": "PO_VENDOR_MISMATCH",
+      "severity": "HOLD",
+      "description": "Referenced PO belongs to a different vendor."
+    },
+    {
+      "code": "PO_ON_HOLD",
+      "severity": "HOLD",
+      "description": "Referenced PO is ON_HOLD."
+    },
+    {
+      "code": "AMBIGUOUS_PO_MATCH",
+      "severity": "HOLD",
+      "description": "No PO reference and more than one plausible open PO."
+    },
+    {
+      "code": "MISSING_PO_REFERENCE",
+      "severity": "HOLD",
+      "description": "No PO reference on the invoice; suggested PO(s) supplied for human confirmation."
+    },
+    {
+      "code": "CURRENCY_MISMATCH",
+      "severity": "HOLD",
+      "description": "Invoice currency differs from PO currency."
+    },
+    {
+      "code": "INVOICE_TOTAL_MISMATCH",
+      "severity": "HOLD",
+      "description": "Printed totals do not reconcile with lines/tax beyond the rounding tolerance."
+    },
+    {
+      "code": "LINE_AMOUNT_MISMATCH",
+      "severity": "HOLD",
+      "description": "A line amount differs from quantity x unit price beyond the rounding tolerance."
+    },
+    {
+      "code": "TAX_TYPE_MISMATCH",
+      "severity": "HOLD",
+      "description": "Wrong GST components for the place of supply (CGST+SGST vs IGST)."
+    },
+    {
+      "code": "TAX_AMOUNT_MISMATCH",
+      "severity": "HOLD",
+      "description": "GST amount differs from rate x taxable value beyond the rounding tolerance."
+    },
+    {
+      "code": "TAX_UNRESOLVED",
+      "severity": "HOLD",
+      "description": "Tax treatment cannot be determined (no tax shown and no inclusive statement)."
+    },
+    {
+      "code": "LINE_NOT_ON_PO",
+      "severity": "HOLD",
+      "description": "An invoice line cannot be matched to any PO line and the bundling rule does not apply."
+    },
+    {
+      "code": "UNIT_PRICE_MISMATCH",
+      "severity": "HOLD",
+      "description": "Unit price variance exceeds tolerance."
+    },
+    {
+      "code": "PO_BALANCE_EXCEEDED",
+      "severity": "HOLD",
+      "description": "Cumulative billed amount would exceed PO authorisation + cumulative tolerance."
+    },
+    {
+      "code": "QUANTITY_EXCEEDED",
+      "severity": "HOLD",
+      "description": "Cumulative billed quantity on a PO line exceeds ordered quantity + quantity tolerance."
+    },
+    {
+      "code": "AMOUNT_VARIANCE_EXCEEDED",
+      "severity": "HOLD",
+      "description": "Invoice subtotal differs from billed quantity x PO price beyond tolerance."
+    },
+    {
+      "code": "PARTIAL_BILLING_NOT_ALLOWED",
+      "severity": "HOLD",
+      "description": "Invoice under-bills a PO whose partial_billing_allowed is false."
+    },
+    {
+      "code": "BUNDLED_SCOPE_UNVERIFIED",
+      "severity": "HOLD",
+      "description": "Bundled line cannot be tied to the PO's procurement scope/period or amount."
+    },
+    {
+      "code": "APPROVAL_LIMIT_EXCEEDED",
+      "severity": "HOLD",
+      "description": "Grand total above the auto-approval limit; needs Finance Controller."
+    },
+    {
+      "code": "CORRECTED_RESUBMISSION",
+      "severity": "APPROVE_WITH_NOTE",
+      "description": "Same number as a previously HELD/REJECTED invoice; validated afresh, prior record superseded."
+    },
+    {
+      "code": "BUNDLED_SCOPE_MATCH",
+      "severity": "APPROVE_WITH_NOTE",
+      "description": "Single bundled line approved by header-level match after scope, period and amount checks."
+    },
+    {
+      "code": "TAX_INCLUSIVE_NORMALIZED",
+      "severity": "APPROVE_WITH_NOTE",
+      "description": "Prices printed GST-inclusive; normalised to taxable values before matching."
+    },
+    {
+      "code": "WITHIN_TOLERANCE",
+      "severity": "APPROVE_WITH_NOTE",
+      "description": "Non-zero variance found, all within tolerance."
+    },
+    {
+      "code": "VALID_PARTIAL_INVOICE",
+      "severity": "APPROVE",
+      "description": "Clean invoice that leaves part of the PO unbilled (partial billing allowed)."
+    },
+    {
+      "code": "ALL_CHECKS_PASSED",
+      "severity": "APPROVE",
+      "description": "Every check passed with zero variance."
+    }
+  ]
+}

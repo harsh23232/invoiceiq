@@ -1,0 +1,2102 @@
+{
+  "description": "Isolated business-rule tests. Each fixture starts from the immutable seed in data/master plus the listed overlays (applied to a throw-away copy). 'input' has the same shape as an extraction record.",
+  "policy_version": "2.0.0",
+  "fixtures": [
+    {
+      "fixture_id": "FX-01",
+      "name": "Exactly 2% financial variance",
+      "rule_under_test": "tolerances.unit_price + invoice_amount (inclusive boundary)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0601",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1013",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "9180.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "9180.00"
+          }
+        ],
+        "subtotal": "102000.00",
+        "tax_amount": "18360.00",
+        "grand_total": "120360.00",
+        "line_items": [
+          {
+            "description": "LED desk lamp 12W",
+            "hsn_sac": "9405",
+            "quantity": "100",
+            "unit_of_measure": "pcs",
+            "unit_price": "1020.00",
+            "tax_rate": null,
+            "amount": "102000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_primary_reason_code": "WITHIN_TOLERANCE",
+      "expected_metrics": {
+        "unit_price_variance_percent": "2.00",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "2.00",
+        "amount_tolerance_inr": "2000.00",
+        "cumulative_after": "102000.00",
+        "cumulative_cap": "102000.00"
+      },
+      "expected_state_changes": {
+        "po": {
+          "PO-1013": {
+            "amount_already_billed": [
+              "0.00",
+              "102000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-02",
+      "name": "Financial variance slightly above 2%",
+      "rule_under_test": "tolerances.unit_price pct limit",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0602",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1013",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "9184.50"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "9184.50"
+          }
+        ],
+        "subtotal": "102050.00",
+        "tax_amount": "18369.00",
+        "grand_total": "120419.00",
+        "line_items": [
+          {
+            "description": "LED desk lamp 12W",
+            "hsn_sac": "9405",
+            "quantity": "100",
+            "unit_of_measure": "pcs",
+            "unit_price": "1020.50",
+            "tax_rate": null,
+            "amount": "102050.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "expected_primary_reason_code": "UNIT_PRICE_MISMATCH",
+      "expected_metrics": {
+        "unit_price_variance_percent": "2.05",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "2.05",
+        "amount_tolerance_inr": "2000.00",
+        "cumulative_after": "102050.00",
+        "cumulative_cap": "102000.00"
+      },
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-03",
+      "name": "Exactly Rs 10,000 absolute variance (below 2%)",
+      "rule_under_test": "tolerances absolute cap (inclusive boundary)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1140",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1019",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "109800.00"
+          }
+        ],
+        "subtotal": "610000.00",
+        "tax_amount": "109800.00",
+        "grand_total": "719800.00",
+        "line_items": [
+          {
+            "description": "Corrugated boxes 7-ply 24x18x18",
+            "hsn_sac": "4819",
+            "quantity": "5000",
+            "unit_of_measure": "pcs",
+            "unit_price": "122.00",
+            "tax_rate": null,
+            "amount": "610000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_primary_reason_code": "WITHIN_TOLERANCE",
+      "expected_metrics": {
+        "unit_price_variance_percent": "1.67",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "1.67",
+        "amount_tolerance_inr": "10000.00",
+        "cumulative_after": "610000.00",
+        "cumulative_cap": "610000.00"
+      },
+      "expected_state_changes": {
+        "po": {
+          "PO-1019": {
+            "amount_already_billed": [
+              "0.00",
+              "610000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-04",
+      "name": "Absolute variance above Rs 10,000 but below 2%",
+      "rule_under_test": "tolerances absolute cap",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1141",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1019",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "109890.00"
+          }
+        ],
+        "subtotal": "610500.00",
+        "tax_amount": "109890.00",
+        "grand_total": "720390.00",
+        "line_items": [
+          {
+            "description": "Corrugated boxes 7-ply 24x18x18",
+            "hsn_sac": "4819",
+            "quantity": "5000",
+            "unit_of_measure": "pcs",
+            "unit_price": "122.10",
+            "tax_rate": null,
+            "amount": "610500.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "expected_primary_reason_code": "UNIT_PRICE_MISMATCH",
+      "expected_metrics": {
+        "unit_price_variance_percent": "1.75",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "1.75",
+        "amount_tolerance_inr": "10000.00",
+        "cumulative_after": "610500.00",
+        "cumulative_cap": "610000.00"
+      },
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-05",
+      "name": "Quantity variance exactly 5%",
+      "rule_under_test": "tolerances.quantity (inclusive boundary)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0830",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1003",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "28350.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "28350.00"
+          }
+        ],
+        "subtotal": "315000.00",
+        "tax_amount": "56700.00",
+        "grand_total": "371700.00",
+        "line_items": [
+          {
+            "description": "Inventory module licence - annual",
+            "hsn_sac": "9973",
+            "quantity": "25",
+            "unit_of_measure": "seat",
+            "unit_price": "8400.00",
+            "tax_rate": null,
+            "amount": "210000.00"
+          },
+          {
+            "description": "Implementation support",
+            "hsn_sac": "9983",
+            "quantity": "42",
+            "unit_of_measure": "hour",
+            "unit_price": "2500.00",
+            "tax_rate": null,
+            "amount": "105000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_primary_reason_code": "WITHIN_TOLERANCE",
+      "expected_metrics": {
+        "unit_price_variance_percent": "0.00",
+        "quantity_variance_percent": "5.00",
+        "amount_variance_percent": "0.00",
+        "amount_tolerance_inr": "6300.00",
+        "cumulative_after": "315000.00",
+        "cumulative_cap": "316200.00"
+      },
+      "expected_state_changes": {
+        "po": {
+          "PO-1003": {
+            "amount_already_billed": [
+              "0.00",
+              "315000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-06",
+      "name": "Quantity variance just above 5% (money still within cap)",
+      "rule_under_test": "tolerances.quantity",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0831",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1003",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "28406.25"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "28406.25"
+          }
+        ],
+        "subtotal": "315625.00",
+        "tax_amount": "56812.50",
+        "grand_total": "372437.50",
+        "line_items": [
+          {
+            "description": "Inventory module licence - annual",
+            "hsn_sac": "9973",
+            "quantity": "25",
+            "unit_of_measure": "seat",
+            "unit_price": "8400.00",
+            "tax_rate": null,
+            "amount": "210000.00"
+          },
+          {
+            "description": "Implementation support",
+            "hsn_sac": "9983",
+            "quantity": "42.25",
+            "unit_of_measure": "hour",
+            "unit_price": "2500.00",
+            "tax_rate": null,
+            "amount": "105625.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_primary_reason_code": "QUANTITY_EXCEEDED",
+      "expected_metrics": {
+        "unit_price_variance_percent": "0.00",
+        "quantity_variance_percent": "5.63",
+        "amount_variance_percent": "0.00",
+        "amount_tolerance_inr": "6312.50",
+        "cumulative_after": "315625.00",
+        "cumulative_cap": "316200.00"
+      },
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-07",
+      "name": "Unit price variance exactly 2%",
+      "rule_under_test": "tolerances.unit_price (inclusive boundary)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1142",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1004",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "42660.00"
+          }
+        ],
+        "subtotal": "237000.00",
+        "tax_amount": "42660.00",
+        "grand_total": "279660.00",
+        "line_items": [
+          {
+            "description": "Corrugated boxes 5-ply 18x12x12",
+            "hsn_sac": "4819",
+            "quantity": "5000",
+            "unit_of_measure": "pcs",
+            "unit_price": "38.76",
+            "tax_rate": null,
+            "amount": "193800.00"
+          },
+          {
+            "description": "Packing tape 48mm",
+            "hsn_sac": "3919",
+            "quantity": "600",
+            "unit_of_measure": "roll",
+            "unit_price": "72.00",
+            "tax_rate": null,
+            "amount": "43200.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_primary_reason_code": "WITHIN_TOLERANCE",
+      "expected_metrics": {
+        "unit_price_variance_percent": "2.00",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "1.63",
+        "amount_tolerance_inr": "4664.00",
+        "cumulative_after": "237000.00",
+        "cumulative_cap": "237864.00"
+      },
+      "expected_state_changes": {
+        "po": {
+          "PO-1004": {
+            "amount_already_billed": [
+              "0.00",
+              "237000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-08",
+      "name": "Unit price variance just above 2% (amount still within)",
+      "rule_under_test": "tolerances.unit_price",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1143",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1004",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "42669.00"
+          }
+        ],
+        "subtotal": "237050.00",
+        "tax_amount": "42669.00",
+        "grand_total": "279719.00",
+        "line_items": [
+          {
+            "description": "Corrugated boxes 5-ply 18x12x12",
+            "hsn_sac": "4819",
+            "quantity": "5000",
+            "unit_of_measure": "pcs",
+            "unit_price": "38.77",
+            "tax_rate": null,
+            "amount": "193850.00"
+          },
+          {
+            "description": "Packing tape 48mm",
+            "hsn_sac": "3919",
+            "quantity": "600",
+            "unit_of_measure": "roll",
+            "unit_price": "72.00",
+            "tax_rate": null,
+            "amount": "43200.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "expected_primary_reason_code": "UNIT_PRICE_MISMATCH",
+      "expected_metrics": {
+        "unit_price_variance_percent": "2.03",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "1.65",
+        "amount_tolerance_inr": "4664.00",
+        "cumulative_after": "237050.00",
+        "cumulative_cap": "237864.00"
+      },
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-09",
+      "name": "Rounding difference of Rs 0.50 in grand total",
+      "rule_under_test": "tolerances.arithmetic_rounding_inr (pass)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1144",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1006",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "24840.00"
+          }
+        ],
+        "subtotal": "138000.00",
+        "tax_amount": "24840.00",
+        "grand_total": "162840.50",
+        "line_items": [
+          {
+            "description": "Bubble wrap roll 1m x 100m",
+            "hsn_sac": "3920",
+            "quantity": "120",
+            "unit_of_measure": "roll",
+            "unit_price": "1150.00",
+            "tax_rate": null,
+            "amount": "138000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_primary_reason_code": "ALL_CHECKS_PASSED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {
+          "PO-1006": {
+            "amount_already_billed": [
+              "0.00",
+              "138000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-10",
+      "name": "Rounding difference of Rs 1.50 in grand total",
+      "rule_under_test": "tolerances.arithmetic_rounding_inr (fail)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1145",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1006",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "24840.00"
+          }
+        ],
+        "subtotal": "138000.00",
+        "tax_amount": "24840.00",
+        "grand_total": "162841.50",
+        "line_items": [
+          {
+            "description": "Bubble wrap roll 1m x 100m",
+            "hsn_sac": "3920",
+            "quantity": "120",
+            "unit_of_measure": "roll",
+            "unit_price": "1150.00",
+            "tax_rate": null,
+            "amount": "138000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "expected_primary_reason_code": "INVOICE_TOTAL_MISMATCH",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-11",
+      "name": "Same invoice number used by a different vendor",
+      "rule_under_test": "duplicate_detection.scope",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {
+          "invoice_history": [
+            {
+              "invoice_id": "H-9001",
+              "invoice_number_raw": "INV-0042",
+              "vendor_id": "V-01",
+              "po_id": "PO-1001",
+              "invoice_date": "2026-11-10",
+              "status": "PAID",
+              "lines": [
+                [
+                  "PO-1001-01",
+                  "50",
+                  "245.00"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "input": {
+        "invoice_number_raw": "INV-0042",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1006",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "24840.00"
+          }
+        ],
+        "subtotal": "138000.00",
+        "tax_amount": "24840.00",
+        "grand_total": "162840.00",
+        "line_items": [
+          {
+            "description": "Bubble wrap roll 1m x 100m",
+            "hsn_sac": "3920",
+            "quantity": "120",
+            "unit_of_measure": "roll",
+            "unit_price": "1150.00",
+            "tax_rate": null,
+            "amount": "138000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_primary_reason_code": "ALL_CHECKS_PASSED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {
+          "PO-1006": {
+            "amount_already_billed": [
+              "0.00",
+              "138000.00"
+            ],
+            "po_status": [
+              "OPEN",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED"
+      }
+    },
+    {
+      "fixture_id": "FX-12",
+      "name": "Same normalised number as an approved invoice, different date and amount",
+      "rule_under_test": "duplicate_detection.suspected_duplicate",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/451",
+        "invoice_date": "2026-11-21",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "SUSPECTED_DUPLICATE"
+      ],
+      "expected_primary_reason_code": "SUSPECTED_DUPLICATE",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-13",
+      "name": "Corrected resubmission of a held invoice",
+      "rule_under_test": "duplicate_detection.corrected_resubmission",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0741",
+        "invoice_date": "2026-11-26",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1012",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "9000.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "9000.00"
+          }
+        ],
+        "subtotal": "100000.00",
+        "tax_amount": "18000.00",
+        "grand_total": "118000.00",
+        "line_items": [
+          {
+            "description": "Custom integration development - Nov 2026",
+            "hsn_sac": "9983",
+            "quantity": "100",
+            "unit_of_measure": "hour",
+            "unit_price": "1000.00",
+            "tax_rate": null,
+            "amount": "100000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "expected_reason_codes": [
+        "CORRECTED_RESUBMISSION"
+      ],
+      "expected_primary_reason_code": "CORRECTED_RESUBMISSION",
+      "expected_metrics": {
+        "unit_price_variance_percent": "0.00",
+        "quantity_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "amount_tolerance_inr": "2000.00",
+        "cumulative_after": "500000.00",
+        "cumulative_cap": "510000.00"
+      },
+      "expected_state_changes": {
+        "po": {
+          "PO-1012": {
+            "amount_already_billed": [
+              "400000.00",
+              "500000.00"
+            ],
+            "po_status": [
+              "PARTIALLY_BILLED",
+              "CLOSED"
+            ]
+          }
+        },
+        "invoice_history": "INSERT APPROVED; H-0011 stays HOLD and is linked as superseded"
+      }
+    },
+    {
+      "fixture_id": "FX-14",
+      "name": "Unknown vendor in isolation (valid GSTIN, existing PO)",
+      "rule_under_test": "vendor_validation.unknown_vendor",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "SI/2026/0091",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Sapphire Interiors Pvt Ltd",
+        "gstin": "29AAJCS4410H1ZB",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50100998877665",
+        "bank_ifsc": "HDFC0000456",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "REJECT",
+      "expected_reason_codes": [
+        "UNKNOWN_VENDOR"
+      ],
+      "expected_primary_reason_code": "UNKNOWN_VENDOR",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT REJECTED"
+      }
+    },
+    {
+      "fixture_id": "FX-15",
+      "name": "Invalid GSTIN in isolation (known vendor)",
+      "rule_under_test": "vendor_validation.invalid_gstin",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0603",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZA",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "INVALID_GSTIN"
+      ],
+      "expected_primary_reason_code": "INVALID_GSTIN",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-16",
+      "name": "Nonexistent PO in isolation",
+      "rule_under_test": "po_validation.explicit_nonexistent_po",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0604",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1099",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "REJECT",
+      "expected_reason_codes": [
+        "PO_NOT_FOUND"
+      ],
+      "expected_primary_reason_code": "PO_NOT_FOUND",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT REJECTED"
+      }
+    },
+    {
+      "fixture_id": "FX-17",
+      "name": "PO belongs to another vendor",
+      "rule_under_test": "po_validation.po_of_other_vendor",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0605",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1006",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "PO_VENDOR_MISMATCH"
+      ],
+      "expected_primary_reason_code": "PO_VENDOR_MISMATCH",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-18",
+      "name": "Missing invoice date",
+      "rule_under_test": "mandatory_fields.invoice_date",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0606",
+        "invoice_date": null,
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "MISSING_INVOICE_DATE"
+      ],
+      "expected_primary_reason_code": "MISSING_INVOICE_DATE",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-19",
+      "name": "Missing grand total",
+      "rule_under_test": "mandatory_fields.grand_total",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0607",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "6606.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": null,
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "MISSING_GRAND_TOTAL"
+      ],
+      "expected_primary_reason_code": "MISSING_GRAND_TOTAL",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-20",
+      "name": "Currency mismatch (USD invoice vs INR PO)",
+      "rule_under_test": "po_validation.currency_mismatch",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0832",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1007",
+        "currency": "USD",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          }
+        ],
+        "subtotal": "78000.00",
+        "tax_amount": "14040.00",
+        "grand_total": "92040.00",
+        "line_items": [
+          {
+            "description": "Cloud backup storage - 2 TB",
+            "hsn_sac": "9973",
+            "quantity": "12",
+            "unit_of_measure": "month",
+            "unit_price": "6500.00",
+            "tax_rate": null,
+            "amount": "78000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "CURRENCY_MISMATCH"
+      ],
+      "expected_primary_reason_code": "CURRENCY_MISMATCH",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-21",
+      "name": "PO on hold",
+      "rule_under_test": "po_validation.ON_HOLD",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "BPL/INV/2026/1201",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "BrightPath Logistics LLP",
+        "gstin": "27AAQFB7720L1ZZ",
+        "po_reference_raw": "PO-1017",
+        "currency": "INR",
+        "bank_name": "ICICI Bank",
+        "bank_account_number": "001205004567",
+        "bank_ifsc": "ICIC0000012",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "7200.00"
+          }
+        ],
+        "subtotal": "40000.00",
+        "tax_amount": "7200.00",
+        "grand_total": "47200.00",
+        "line_items": [
+          {
+            "description": "Cold-chain transport trial - Dec 2026",
+            "hsn_sac": "9965",
+            "quantity": "1",
+            "unit_of_measure": "lot",
+            "unit_price": "40000.00",
+            "tax_rate": null,
+            "amount": "40000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "PO_ON_HOLD"
+      ],
+      "expected_primary_reason_code": "PO_ON_HOLD",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-22",
+      "name": "PO cancelled",
+      "rule_under_test": "po_validation.CANCELLED",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1146",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1018",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "4590.00"
+          }
+        ],
+        "subtotal": "25500.00",
+        "tax_amount": "4590.00",
+        "grand_total": "30090.00",
+        "line_items": [
+          {
+            "description": "Foam sheet 5mm",
+            "hsn_sac": "3921",
+            "quantity": "300",
+            "unit_of_measure": "sheet",
+            "unit_price": "85.00",
+            "tax_rate": null,
+            "amount": "25500.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "REJECT",
+      "expected_reason_codes": [
+        "PO_CANCELLED"
+      ],
+      "expected_primary_reason_code": "PO_CANCELLED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT REJECTED"
+      }
+    },
+    {
+      "fixture_id": "FX-23",
+      "name": "Valid invoice above the auto-approval limit",
+      "rule_under_test": "approval_limits",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0833",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1020",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "81000.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "81000.00"
+          }
+        ],
+        "subtotal": "900000.00",
+        "tax_amount": "162000.00",
+        "grand_total": "1062000.00",
+        "line_items": [
+          {
+            "description": "ERP implementation - phase 1",
+            "hsn_sac": "9983",
+            "quantity": "1",
+            "unit_of_measure": "lot",
+            "unit_price": "900000.00",
+            "tax_rate": null,
+            "amount": "900000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "expected_primary_reason_code": "APPROVAL_LIMIT_EXCEEDED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-24",
+      "name": "Cumulative quantity overbilling with ample monetary balance",
+      "rule_under_test": "tolerances.quantity (cumulative)",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {
+          "invoice_history": [
+            {
+              "invoice_id": "H-9002",
+              "invoice_number_raw": "ACME/26-27/0510",
+              "vendor_id": "V-01",
+              "po_id": "PO-1001",
+              "invoice_date": "2026-11-12",
+              "status": "PAID",
+              "lines": [
+                [
+                  "PO-1001-02",
+                  "30",
+                  "310.00"
+                ]
+              ]
+            }
+          ]
+        }
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0608",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "418.50"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "418.50"
+          }
+        ],
+        "subtotal": "4650.00",
+        "tax_amount": "837.00",
+        "grand_total": "5487.00",
+        "line_items": [
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "15",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "4650.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_primary_reason_code": "QUANTITY_EXCEEDED",
+      "expected_metrics": {
+        "unit_price_variance_percent": "0.00",
+        "quantity_variance_percent": "12.50",
+        "amount_variance_percent": "0.00",
+        "amount_tolerance_inr": "93.00",
+        "cumulative_after": "13950.00",
+        "cumulative_cap": "74868.00"
+      },
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-25",
+      "name": "Bundled invoice with matching total but unrelated scope",
+      "rule_under_test": "bundled_invoices.fail",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "EFS/NOV/2026/070",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Evergreen Facility Services Pvt Ltd",
+        "gstin": "29AAECE8842R1ZP",
+        "po_reference_raw": "PO-1005",
+        "currency": "INR",
+        "bank_name": "Kotak Mahindra Bank",
+        "bank_account_number": "4711223344",
+        "bank_ifsc": "KKBK0000431",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "14850.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "14850.00"
+          }
+        ],
+        "subtotal": "165000.00",
+        "tax_amount": "29700.00",
+        "grand_total": "194700.00",
+        "line_items": [
+          {
+            "description": "Pest control and garden maintenance - November 2026",
+            "hsn_sac": "9985",
+            "quantity": "1",
+            "unit_of_measure": "month",
+            "unit_price": "165000.00",
+            "tax_rate": null,
+            "amount": "165000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "BUNDLED_SCOPE_UNVERIFIED"
+      ],
+      "expected_primary_reason_code": "BUNDLED_SCOPE_UNVERIFIED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-26",
+      "name": "OCR uncertain on a critical financial field",
+      "rule_under_test": "extraction.min_field_confidence",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0834",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AADCC5518P1Z5",
+        "po_reference_raw": "PO-1007",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          }
+        ],
+        "subtotal": "78000.00",
+        "tax_amount": "14040.00",
+        "grand_total": "92040.00",
+        "line_items": [
+          {
+            "description": "Cloud backup storage - 2 TB",
+            "hsn_sac": "9973",
+            "quantity": "12",
+            "unit_of_measure": "month",
+            "unit_price": "6500.00",
+            "tax_rate": null,
+            "amount": "78000.00"
+          }
+        ],
+        "field_confidence": {
+          "invoice_number": "0.98",
+          "invoice_date": "0.97",
+          "subtotal": "0.95",
+          "tax_amount": "0.93",
+          "grand_total": "0.62"
+        }
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "LOW_EXTRACTION_CONFIDENCE"
+      ],
+      "expected_primary_reason_code": "LOW_EXTRACTION_CONFIDENCE",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-27",
+      "name": "Partial invoice on a PO that does not allow partial billing",
+      "rule_under_test": "partial_billing",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "DPI/1147",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Deccan Packaging Industries",
+        "gstin": "36AAHFD2264Q1Z0",
+        "po_reference_raw": "PO-1006",
+        "currency": "INR",
+        "bank_name": "State Bank of India",
+        "bank_account_number": "38912345678",
+        "bank_ifsc": "SBIN0020345",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "12420.00"
+          }
+        ],
+        "subtotal": "69000.00",
+        "tax_amount": "12420.00",
+        "grand_total": "81420.00",
+        "line_items": [
+          {
+            "description": "Bubble wrap roll 1m x 100m",
+            "hsn_sac": "3920",
+            "quantity": "60",
+            "unit_of_measure": "roll",
+            "unit_price": "1150.00",
+            "tax_rate": null,
+            "amount": "69000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "PARTIAL_BILLING_NOT_ALLOWED"
+      ],
+      "expected_primary_reason_code": "PARTIAL_BILLING_NOT_ALLOWED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-28",
+      "name": "IGST charged by an intra-state vendor",
+      "rule_under_test": "tax.intra_state",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0609",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": false,
+        "tax_type": "IGST",
+        "tax_components": [
+          {
+            "type": "IGST",
+            "rate": "18.00",
+            "amount": "13212.00"
+          }
+        ],
+        "subtotal": "73400.00",
+        "tax_amount": "13212.00",
+        "grand_total": "86612.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "expected_primary_reason_code": "TAX_TYPE_MISMATCH",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-29",
+      "name": "No GST shown and no inclusive statement",
+      "rule_under_test": "tax.unresolved",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "ACME/26-27/0610",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Acme Office Supplies Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1001",
+        "currency": "INR",
+        "bank_name": "HDFC Bank",
+        "bank_account_number": "50200012345678",
+        "bank_ifsc": "HDFC0001234",
+        "tax_inclusive": null,
+        "tax_type": null,
+        "tax_components": [],
+        "subtotal": "73400.00",
+        "tax_amount": null,
+        "grand_total": "73400.00",
+        "line_items": [
+          {
+            "description": "A4 paper ream 75gsm",
+            "hsn_sac": "4802",
+            "quantity": "200",
+            "unit_of_measure": "ream",
+            "unit_price": "245.00",
+            "tax_rate": null,
+            "amount": "49000.00"
+          },
+          {
+            "description": "Ballpoint pens (box of 50)",
+            "hsn_sac": "9608",
+            "quantity": "40",
+            "unit_of_measure": "box",
+            "unit_price": "310.00",
+            "tax_rate": null,
+            "amount": "12400.00"
+          },
+          {
+            "description": "Stapler - heavy duty",
+            "hsn_sac": "8472",
+            "quantity": "25",
+            "unit_of_measure": "pcs",
+            "unit_price": "480.00",
+            "tax_rate": null,
+            "amount": "12000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "TAX_UNRESOLVED"
+      ],
+      "expected_primary_reason_code": "TAX_UNRESOLVED",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    },
+    {
+      "fixture_id": "FX-30",
+      "name": "Name says Cloudnine, GSTIN belongs to Acme",
+      "rule_under_test": "vendor_validation.conflicting_identity",
+      "initial_state": {
+        "base": "seed",
+        "overlays": {}
+      },
+      "input": {
+        "invoice_number_raw": "CN/INV/2026/0835",
+        "invoice_date": "2026-11-27",
+        "vendor_name_raw": "Cloudnine Software Solutions Pvt Ltd",
+        "gstin": "29AAFCA3391K1ZC",
+        "po_reference_raw": "PO-1007",
+        "currency": "INR",
+        "bank_name": "Axis Bank",
+        "bank_account_number": "917020045612345",
+        "bank_ifsc": "UTIB0000123",
+        "tax_inclusive": false,
+        "tax_type": "CGST+SGST",
+        "tax_components": [
+          {
+            "type": "CGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          },
+          {
+            "type": "SGST",
+            "rate": "9.00",
+            "amount": "7020.00"
+          }
+        ],
+        "subtotal": "78000.00",
+        "tax_amount": "14040.00",
+        "grand_total": "92040.00",
+        "line_items": [
+          {
+            "description": "Cloud backup storage - 2 TB",
+            "hsn_sac": "9973",
+            "quantity": "12",
+            "unit_of_measure": "month",
+            "unit_price": "6500.00",
+            "tax_rate": null,
+            "amount": "78000.00"
+          }
+        ]
+      },
+      "hints": {},
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "VENDOR_IDENTITY_CONFLICT"
+      ],
+      "expected_primary_reason_code": "VENDOR_IDENTITY_CONFLICT",
+      "expected_metrics": {},
+      "expected_state_changes": {
+        "po": {},
+        "invoice_history": "INSERT HOLD"
+      }
+    }
+  ]
+}

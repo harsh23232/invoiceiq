@@ -1,0 +1,1615 @@
+{
+  "summary": {
+    "extraction_provider": "gemini",
+    "is_ai": true,
+    "invoices": 16,
+    "technical_failures": [],
+    "decision_accuracy": "16/16",
+    "reason_code_set_exact": "16/16",
+    "primary_reason_accuracy": "16/16",
+    "reason_code_recall": "23/23",
+    "reason_code_precision": "23/23",
+    "invoices_with_metric_mismatch": [],
+    "fixtures_correct": "30/30",
+    "fixture_state_changes_correct": "30/30",
+    "fixtures_with_metric_mismatch": [],
+    "sequence_steps_correct": "8/8",
+    "sequence_states_correct": "8/8",
+    "sequence_ledger_counts_correct": "8/8",
+    "unexpected_results": []
+  },
+  "invoices": [
+    {
+      "filename": "inv_01_acme.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "primary": "ALL_CHECKS_PASSED",
+      "expected_primary": "ALL_CHECKS_PASSED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-01",
+      "po_id": "PO-1001",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "73400.00",
+        "balance_after": "0.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "73400.00",
+        "lines": {
+          "PO-1001-01": "0",
+          "PO-1001-02": "0",
+          "PO-1001-03": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "73400.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1001-01": "200",
+          "PO-1001-02": "40",
+          "PO-1001-03": "25"
+        }
+      },
+      "ledger_invoice_id": "RT-D1E09A92B066",
+      "expected_commitment_update": "PO-1001 amount_already_billed 0.00->73400.00; all lines fully billed; status OPEN->CLOSED",
+      "next_action": "Eligible for the payment workflow (approval is not payment execution)."
+    },
+    {
+      "filename": "inv_02_cloudnine.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "primary": "WITHIN_TOLERANCE",
+      "expected_primary": "WITHIN_TOLERANCE",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-03",
+      "po_id": "PO-1003",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "3.75",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "1.21",
+        "balance_before": "310000.00",
+        "balance_after": "-3750.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "310000.00",
+        "lines": {
+          "PO-1003-01": "0",
+          "PO-1003-02": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "313750.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1003-01": "25",
+          "PO-1003-02": "41.5"
+        }
+      },
+      "ledger_invoice_id": "RT-72147C6293E2",
+      "expected_commitment_update": "PO-1003 amount_already_billed 0.00->313750.00 (3750.00 of the 6200.00 cumulative band used); status OPEN->CLOSED",
+      "next_action": "Eligible for the payment workflow (approval is not payment execution). Variances are within tolerance; inform the budget owner."
+    },
+    {
+      "filename": "inv_03_deccan.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "AMOUNT_VARIANCE_EXCEEDED",
+        "PO_BALANCE_EXCEEDED",
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "primary": "UNIT_PRICE_MISMATCH",
+      "expected_primary": "UNIT_PRICE_MISMATCH",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-BIL-03"
+      ],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-04",
+      "po_id": "PO-1004",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "7.89",
+        "amount_variance_percent": "6.43",
+        "authorization_overrun_percent": "6.43",
+        "balance_before": "233200.00",
+        "balance_after": "233200.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "233200.00",
+        "lines": {
+          "PO-1004-01": "0",
+          "PO-1004-02": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "233200.00",
+        "lines": {
+          "PO-1004-01": "0",
+          "PO-1004-02": "0"
+        }
+      },
+      "ledger_invoice_id": "RT-D692EBEE2EBC",
+      "expected_commitment_update": "none",
+      "next_action": "Route to the requester for price acceptance (authorised procurement approval) or request a credit note."
+    },
+    {
+      "filename": "inv_04_brightpath.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "VALID_PARTIAL_INVOICE"
+      ],
+      "expected_reason_codes": [
+        "VALID_PARTIAL_INVOICE"
+      ],
+      "primary": "VALID_PARTIAL_INVOICE",
+      "expected_primary": "VALID_PARTIAL_INVOICE",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-02",
+      "po_id": "PO-1002",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "100000.00",
+        "balance_after": "50000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "PARTIALLY_BILLED",
+        "committed": "50000.00",
+        "available": "100000.00",
+        "lines": {
+          "PO-1002-01": "1"
+        }
+      },
+      "po_after": {
+        "po_status": "PARTIALLY_BILLED",
+        "committed": "100000.00",
+        "available": "50000.00",
+        "lines": {
+          "PO-1002-01": "2"
+        }
+      },
+      "ledger_invoice_id": "RT-5582107C4D9D",
+      "expected_commitment_update": "PO-1002 amount_already_billed 50000.00->100000.00; PO-1002-01 billed qty 1->2; status stays PARTIALLY_BILLED",
+      "next_action": "Eligible for the payment workflow (approval is not payment execution)."
+    },
+    {
+      "filename": "inv_05_acme.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "expected_reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "primary": "DUPLICATE_INVOICE",
+      "expected_primary": "DUPLICATE_INVOICE",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-DUP-02",
+        "R-PO-03"
+      ],
+      "not_evaluated_rules": [
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-BIL-01",
+        "R-BIL-02",
+        "R-BIL-03"
+      ],
+      "vendor_id": "V-01",
+      "po_id": "PO-0999",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": null,
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": null,
+        "authorization_overrun_percent": null,
+        "balance_before": "0.00",
+        "balance_after": "0.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "CLOSED",
+        "committed": "30000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-0999-01": "100",
+          "PO-0999-02": "40"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "30000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-0999-01": "100",
+          "PO-0999-02": "40"
+        }
+      },
+      "ledger_invoice_id": "RT-E8BCD6C1B030",
+      "expected_commitment_update": "none",
+      "next_action": "Do not pay. Tell the vendor this invoice was already approved (H-0010 (APPROVED, ACME/26-27/0451, 2026-11-04))."
+    },
+    {
+      "filename": "inv_06_evergreen.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "BUNDLED_SCOPE_MATCH"
+      ],
+      "expected_reason_codes": [
+        "BUNDLED_SCOPE_MATCH"
+      ],
+      "primary": "BUNDLED_SCOPE_MATCH",
+      "expected_primary": "BUNDLED_SCOPE_MATCH",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-05",
+      "po_id": "PO-1005",
+      "candidate_po_ids": [],
+      "matching_mode": "BUNDLED_SCOPE",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "165000.00",
+        "balance_after": "0.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "165000.00",
+        "lines": {
+          "PO-1005-01": "0",
+          "PO-1005-02": "0",
+          "PO-1005-03": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "165000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1005-01": "1",
+          "PO-1005-02": "1",
+          "PO-1005-03": "1"
+        }
+      },
+      "ledger_invoice_id": "RT-ACE567BAFBD3",
+      "expected_commitment_update": "PO-1005 amount_already_billed 0.00->165000.00; all 3 lines fully billed; status OPEN->CLOSED",
+      "next_action": "Eligible for the payment workflow (approval is not payment execution). Approved on a header-level bundled match; allocation to PO lines recorded."
+    },
+    {
+      "filename": "inv_07_deccan.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "MISSING_PO_REFERENCE"
+      ],
+      "expected_reason_codes": [
+        "MISSING_PO_REFERENCE"
+      ],
+      "primary": "MISSING_PO_REFERENCE",
+      "expected_primary": "MISSING_PO_REFERENCE",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-PO-01"
+      ],
+      "not_evaluated_rules": [
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-BIL-01",
+        "R-BIL-02",
+        "R-BIL-03"
+      ],
+      "vendor_id": "V-04",
+      "po_id": null,
+      "candidate_po_ids": [
+        "PO-1006"
+      ],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": null,
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": null,
+        "authorization_overrun_percent": null,
+        "balance_before": null,
+        "balance_after": null
+      },
+      "metric_mismatches": {},
+      "po_before": null,
+      "po_after": null,
+      "ledger_invoice_id": "RT-92E679452925",
+      "expected_commitment_update": "none",
+      "next_action": "Confirm the PO with the requester (suggested PO-1006), or ask the vendor to cite it."
+    },
+    {
+      "filename": "inv_08_zenith.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "UNKNOWN_VENDOR",
+        "PO_NOT_FOUND",
+        "INVALID_GSTIN"
+      ],
+      "expected_reason_codes": [
+        "INVALID_GSTIN",
+        "PO_NOT_FOUND",
+        "UNKNOWN_VENDOR"
+      ],
+      "primary": "UNKNOWN_VENDOR",
+      "expected_primary": "UNKNOWN_VENDOR",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-VEN-01",
+        "R-VEN-02",
+        "R-PO-01"
+      ],
+      "not_evaluated_rules": [
+        "R-TAX-02",
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-DUP-02",
+        "R-BIL-01",
+        "R-BIL-02",
+        "R-BIL-03",
+        "R-VEN-03",
+        "R-VEN-04"
+      ],
+      "vendor_id": null,
+      "po_id": null,
+      "candidate_po_ids": [],
+      "matching_mode": "UNRESOLVED",
+      "metrics": {
+        "quantity_variance_percent": null,
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": null,
+        "authorization_overrun_percent": null,
+        "balance_before": null,
+        "balance_after": null
+      },
+      "metric_mismatches": {},
+      "po_before": null,
+      "po_after": null,
+      "ledger_invoice_id": "RT-456E5A6FD7F5",
+      "expected_commitment_update": "none",
+      "next_action": "Do not pay. Route to Procurement for vendor onboarding if the supplier is genuine."
+    },
+    {
+      "filename": "inv_09_cloudnine.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "BANK_DETAILS_CHANGED"
+      ],
+      "expected_reason_codes": [
+        "BANK_DETAILS_CHANGED"
+      ],
+      "primary": "BANK_DETAILS_CHANGED",
+      "expected_primary": "BANK_DETAILS_CHANGED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-VEN-04"
+      ],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-03",
+      "po_id": "PO-1007",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "78000.00",
+        "balance_after": "78000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "78000.00",
+        "lines": {
+          "PO-1007-01": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "78000.00",
+        "lines": {
+          "PO-1007-01": "0"
+        }
+      },
+      "ledger_invoice_id": "RT-AFA5919542CC",
+      "expected_commitment_update": "none",
+      "next_action": "Independently verify the bank details by calling the vendor contact already on file. Do not use the details printed on the invoice; the vendor master is not changed."
+    },
+    {
+      "filename": "inv_10_acme.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "primary": "INVOICE_TOTAL_MISMATCH",
+      "expected_primary": "INVOICE_TOTAL_MISMATCH",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-ARI-03"
+      ],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-01",
+      "po_id": "PO-1008",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "96000.00",
+        "balance_after": "96000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "96000.00",
+        "lines": {
+          "PO-1008-01": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "96000.00",
+        "lines": {
+          "PO-1008-01": "0"
+        }
+      },
+      "ledger_invoice_id": "RT-B35EF56E72C1",
+      "expected_commitment_update": "none",
+      "next_action": "Request a corrected invoice: the printed totals do not add up."
+    },
+    {
+      "filename": "inv_11_cloudnine.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QUANTITY_EXCEEDED"
+      ],
+      "primary": "PO_BALANCE_EXCEEDED",
+      "expected_primary": "PO_BALANCE_EXCEEDED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-BIL-02",
+        "R-BIL-03"
+      ],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-03",
+      "po_id": "PO-1012",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "10.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "10.00",
+        "balance_before": "100000.00",
+        "balance_after": "100000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "PARTIALLY_BILLED",
+        "committed": "400000.00",
+        "available": "100000.00",
+        "lines": {
+          "PO-1012-01": "400"
+        }
+      },
+      "po_after": {
+        "po_status": "PARTIALLY_BILLED",
+        "committed": "400000.00",
+        "available": "100000.00",
+        "lines": {
+          "PO-1012-01": "400"
+        }
+      },
+      "ledger_invoice_id": "RT-5BD43B377803",
+      "expected_commitment_update": "none",
+      "next_action": "Obtain authorised procurement approval for a PO amendment, or request a corrected invoice."
+    },
+    {
+      "filename": "inv_12_acme.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "TAX_INCLUSIVE_NORMALIZED"
+      ],
+      "expected_reason_codes": [
+        "TAX_INCLUSIVE_NORMALIZED"
+      ],
+      "primary": "TAX_INCLUSIVE_NORMALIZED",
+      "expected_primary": "TAX_INCLUSIVE_NORMALIZED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-01",
+      "po_id": "PO-1013",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "100000.00",
+        "balance_after": "0.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "100000.00",
+        "lines": {
+          "PO-1013-01": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "100000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1013-01": "100"
+        }
+      },
+      "ledger_invoice_id": "RT-171EFEBCE8A0",
+      "expected_commitment_update": "PO-1013 amount_already_billed 0.00->100000.00 (taxable value, not gross); status OPEN->CLOSED",
+      "next_action": "Eligible for the payment workflow (approval is not payment execution). Book the taxable value 100000.00, not the GST-inclusive gross."
+    },
+    {
+      "filename": "inv_13_brightpath.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "MISSING_INVOICE_NUMBER"
+      ],
+      "expected_reason_codes": [
+        "MISSING_INVOICE_NUMBER"
+      ],
+      "primary": "MISSING_INVOICE_NUMBER",
+      "expected_primary": "MISSING_INVOICE_NUMBER",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-MAN-01"
+      ],
+      "not_evaluated_rules": [
+        "R-DUP-02"
+      ],
+      "vendor_id": "V-02",
+      "po_id": "PO-1011",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "72000.00",
+        "balance_after": "72000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "72000.00",
+        "lines": {
+          "PO-1011-01": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "72000.00",
+        "lines": {
+          "PO-1011-01": "0"
+        }
+      },
+      "ledger_invoice_id": "RT-45E7FFFC79F0",
+      "expected_commitment_update": "none",
+      "next_action": "Ask the vendor to reissue the invoice with an invoice number."
+    },
+    {
+      "filename": "inv_14_fortline.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "VENDOR_BLOCKED"
+      ],
+      "expected_reason_codes": [
+        "VENDOR_BLOCKED"
+      ],
+      "primary": "VENDOR_BLOCKED",
+      "expected_primary": "VENDOR_BLOCKED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-VEN-03"
+      ],
+      "not_evaluated_rules": [],
+      "vendor_id": "V-06",
+      "po_id": "PO-1010",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": "0.00",
+        "unit_price_variance_percent": "0.00",
+        "amount_variance_percent": "0.00",
+        "authorization_overrun_percent": "0.00",
+        "balance_before": "168000.00",
+        "balance_after": "168000.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "168000.00",
+        "lines": {
+          "PO-1010-01": "0"
+        }
+      },
+      "po_after": {
+        "po_status": "OPEN",
+        "committed": "0.00",
+        "available": "168000.00",
+        "lines": {
+          "PO-1010-01": "0"
+        }
+      },
+      "ledger_invoice_id": "RT-AC93DF424090",
+      "expected_commitment_update": "none",
+      "next_action": "Do not pay: the vendor is BLOCKED in the vendor master. Refer to Procurement / Compliance."
+    },
+    {
+      "filename": "inv_15_deccan.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "PO_CLOSED"
+      ],
+      "expected_reason_codes": [
+        "PO_CLOSED"
+      ],
+      "primary": "PO_CLOSED",
+      "expected_primary": "PO_CLOSED",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-PO-03"
+      ],
+      "not_evaluated_rules": [
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-BIL-01",
+        "R-BIL-02",
+        "R-BIL-03"
+      ],
+      "vendor_id": "V-04",
+      "po_id": "PO-1014",
+      "candidate_po_ids": [],
+      "matching_mode": "LINE_LEVEL",
+      "metrics": {
+        "quantity_variance_percent": null,
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": null,
+        "authorization_overrun_percent": null,
+        "balance_before": "0.00",
+        "balance_after": "0.00"
+      },
+      "metric_mismatches": {},
+      "po_before": {
+        "po_status": "CLOSED",
+        "committed": "54000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1014-01": "120"
+        }
+      },
+      "po_after": {
+        "po_status": "CLOSED",
+        "committed": "54000.00",
+        "available": "0.00",
+        "lines": {
+          "PO-1014-01": "120"
+        }
+      },
+      "ledger_invoice_id": "RT-5BE9D2F52ADB",
+      "expected_commitment_update": "none",
+      "next_action": "No authorisation remains on the closed PO; the requester must raise a new PO if the supply is genuine."
+    },
+    {
+      "filename": "inv_16_evergreen.pdf",
+      "run_status": "COMPLETED",
+      "outcome_type": "BUSINESS_DECISION",
+      "provider": "gemini",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "AMBIGUOUS_PO_MATCH",
+        "MISSING_PO_REFERENCE"
+      ],
+      "expected_reason_codes": [
+        "AMBIGUOUS_PO_MATCH",
+        "MISSING_PO_REFERENCE"
+      ],
+      "primary": "AMBIGUOUS_PO_MATCH",
+      "expected_primary": "AMBIGUOUS_PO_MATCH",
+      "decision_correct": true,
+      "codes_correct": true,
+      "primary_correct": true,
+      "failed_rules": [
+        "R-PO-01",
+        "R-PO-06"
+      ],
+      "not_evaluated_rules": [
+        "R-TOL-01",
+        "R-TOL-02",
+        "R-BIL-01",
+        "R-BIL-02",
+        "R-BIL-03"
+      ],
+      "vendor_id": "V-05",
+      "po_id": null,
+      "candidate_po_ids": [
+        "PO-1015",
+        "PO-1016"
+      ],
+      "matching_mode": "UNRESOLVED",
+      "metrics": {
+        "quantity_variance_percent": null,
+        "unit_price_variance_percent": null,
+        "amount_variance_percent": null,
+        "authorization_overrun_percent": null,
+        "balance_before": null,
+        "balance_after": null
+      },
+      "metric_mismatches": {},
+      "po_before": null,
+      "po_after": null,
+      "ledger_invoice_id": "RT-4501E3645D0F",
+      "expected_commitment_update": "none",
+      "next_action": "Ask the vendor or requester which PO applies: PO-1015, PO-1016."
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture_id": "FX-01",
+      "name": "Exactly 2% financial variance",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-02",
+      "name": "Financial variance slightly above 2%",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-03",
+      "name": "Exactly Rs 10,000 absolute variance (below 2%)",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-04",
+      "name": "Absolute variance above Rs 10,000 but below 2%",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH",
+        "PO_BALANCE_EXCEEDED",
+        "AMOUNT_VARIANCE_EXCEEDED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-05",
+      "name": "Quantity variance exactly 5%",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-06",
+      "name": "Quantity variance just above 5% (money still within cap)",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-07",
+      "name": "Unit price variance exactly 2%",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "expected_reason_codes": [
+        "WITHIN_TOLERANCE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-08",
+      "name": "Unit price variance just above 2% (amount still within)",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "UNIT_PRICE_MISMATCH"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-09",
+      "name": "Rounding difference of Rs 0.50 in grand total",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-10",
+      "name": "Rounding difference of Rs 1.50 in grand total",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-11",
+      "name": "Same invoice number used by a different vendor",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-12",
+      "name": "Same normalised number as an approved invoice, different date and amount",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "SUSPECTED_DUPLICATE"
+      ],
+      "expected_reason_codes": [
+        "SUSPECTED_DUPLICATE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-13",
+      "name": "Corrected resubmission of a held invoice",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "CORRECTED_RESUBMISSION"
+      ],
+      "expected_reason_codes": [
+        "CORRECTED_RESUBMISSION"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-14",
+      "name": "Unknown vendor in isolation (valid GSTIN, existing PO)",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "UNKNOWN_VENDOR"
+      ],
+      "expected_reason_codes": [
+        "UNKNOWN_VENDOR"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-15",
+      "name": "Invalid GSTIN in isolation (known vendor)",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "INVALID_GSTIN"
+      ],
+      "expected_reason_codes": [
+        "INVALID_GSTIN"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-16",
+      "name": "Nonexistent PO in isolation",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "PO_NOT_FOUND"
+      ],
+      "expected_reason_codes": [
+        "PO_NOT_FOUND"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-17",
+      "name": "PO belongs to another vendor",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "PO_VENDOR_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "PO_VENDOR_MISMATCH"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-18",
+      "name": "Missing invoice date",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "MISSING_INVOICE_DATE"
+      ],
+      "expected_reason_codes": [
+        "MISSING_INVOICE_DATE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-19",
+      "name": "Missing grand total",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "MISSING_GRAND_TOTAL"
+      ],
+      "expected_reason_codes": [
+        "MISSING_GRAND_TOTAL"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-20",
+      "name": "Currency mismatch (USD invoice vs INR PO)",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "CURRENCY_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "CURRENCY_MISMATCH"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-21",
+      "name": "PO on hold",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "PO_ON_HOLD"
+      ],
+      "expected_reason_codes": [
+        "PO_ON_HOLD"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-22",
+      "name": "PO cancelled",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "PO_CANCELLED"
+      ],
+      "expected_reason_codes": [
+        "PO_CANCELLED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-23",
+      "name": "Valid invoice above the auto-approval limit",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-24",
+      "name": "Cumulative quantity overbilling with ample monetary balance",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "QUANTITY_EXCEEDED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-25",
+      "name": "Bundled invoice with matching total but unrelated scope",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "BUNDLED_SCOPE_UNVERIFIED"
+      ],
+      "expected_reason_codes": [
+        "BUNDLED_SCOPE_UNVERIFIED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-26",
+      "name": "OCR uncertain on a critical financial field",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "LOW_EXTRACTION_CONFIDENCE"
+      ],
+      "expected_reason_codes": [
+        "LOW_EXTRACTION_CONFIDENCE"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-27",
+      "name": "Partial invoice on a PO that does not allow partial billing",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "PARTIAL_BILLING_NOT_ALLOWED"
+      ],
+      "expected_reason_codes": [
+        "PARTIAL_BILLING_NOT_ALLOWED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-28",
+      "name": "IGST charged by an intra-state vendor",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "TAX_TYPE_MISMATCH"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-29",
+      "name": "No GST shown and no inclusive statement",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "TAX_UNRESOLVED"
+      ],
+      "expected_reason_codes": [
+        "TAX_UNRESOLVED"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    },
+    {
+      "fixture_id": "FX-30",
+      "name": "Name says Cloudnine, GSTIN belongs to Acme",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "VENDOR_IDENTITY_CONFLICT"
+      ],
+      "expected_reason_codes": [
+        "VENDOR_IDENTITY_CONFLICT"
+      ],
+      "correct": true,
+      "metric_mismatches": {},
+      "state_changes_correct": true
+    }
+  ],
+  "sequences": [
+    {
+      "sequence": "SEQ-A",
+      "step": 1,
+      "input": "inv_01_acme.pdf",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "correct": true,
+      "ledger_rows": 12,
+      "expected_ledger_rows": 12,
+      "state": {
+        "PO-1001": {
+          "po_status": "CLOSED",
+          "committed": "73400.00",
+          "available": "0.00",
+          "lines": {
+            "PO-1001-01": "200",
+            "PO-1001-02": "40",
+            "PO-1001-03": "25"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-A",
+      "step": 2,
+      "input": "inv_01_acme.pdf",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "expected_reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "correct": true,
+      "ledger_rows": 13,
+      "expected_ledger_rows": 13,
+      "state": {
+        "PO-1001": {
+          "po_status": "CLOSED",
+          "committed": "73400.00",
+          "available": "0.00",
+          "lines": {
+            "PO-1001-01": "200",
+            "PO-1001-02": "40",
+            "PO-1001-03": "25"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-B",
+      "step": 1,
+      "input": "inv_04_brightpath.pdf",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "VALID_PARTIAL_INVOICE"
+      ],
+      "expected_reason_codes": [
+        "VALID_PARTIAL_INVOICE"
+      ],
+      "correct": true,
+      "ledger_rows": 12,
+      "expected_ledger_rows": 12,
+      "state": {
+        "PO-1002": {
+          "po_status": "PARTIALLY_BILLED",
+          "committed": "100000.00",
+          "available": "50000.00",
+          "lines": {
+            "PO-1002-01": "2"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-B",
+      "step": 2,
+      "input": "BPL/INV/2026/1240",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QUANTITY_EXCEEDED"
+      ],
+      "expected_reason_codes": [
+        "PO_BALANCE_EXCEEDED",
+        "QUANTITY_EXCEEDED"
+      ],
+      "correct": true,
+      "ledger_rows": 13,
+      "expected_ledger_rows": 13,
+      "state": {
+        "PO-1002": {
+          "po_status": "PARTIALLY_BILLED",
+          "committed": "100000.00",
+          "available": "50000.00",
+          "lines": {
+            "PO-1002-01": "2"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-B",
+      "step": 3,
+      "input": "BPL/INV/2026/1252",
+      "decision": "APPROVE",
+      "expected_decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "correct": true,
+      "ledger_rows": 14,
+      "expected_ledger_rows": 14,
+      "state": {
+        "PO-1002": {
+          "po_status": "CLOSED",
+          "committed": "150000.00",
+          "available": "0.00",
+          "lines": {
+            "PO-1002-01": "3"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-C",
+      "step": 1,
+      "input": "inv_10_acme.pdf",
+      "decision": "HOLD",
+      "expected_decision": "HOLD",
+      "reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "expected_reason_codes": [
+        "INVOICE_TOTAL_MISMATCH"
+      ],
+      "correct": true,
+      "ledger_rows": 12,
+      "expected_ledger_rows": 12,
+      "state": {
+        "PO-1008": {
+          "po_status": "OPEN",
+          "committed": "0.00",
+          "available": "96000.00",
+          "lines": {
+            "PO-1008-01": "0"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-C",
+      "step": 2,
+      "input": "resubmissions/inv_10_acme_resubmitted.pdf",
+      "decision": "APPROVE_WITH_NOTE",
+      "expected_decision": "APPROVE_WITH_NOTE",
+      "reason_codes": [
+        "CORRECTED_RESUBMISSION"
+      ],
+      "expected_reason_codes": [
+        "CORRECTED_RESUBMISSION"
+      ],
+      "correct": true,
+      "ledger_rows": 13,
+      "expected_ledger_rows": 13,
+      "state": {
+        "PO-1008": {
+          "po_status": "CLOSED",
+          "committed": "96000.00",
+          "available": "0.00",
+          "lines": {
+            "PO-1008-01": "30"
+          }
+        }
+      },
+      "state_correct": true
+    },
+    {
+      "sequence": "SEQ-C",
+      "step": 3,
+      "input": "resubmissions/inv_10_acme_resubmitted.pdf",
+      "decision": "REJECT",
+      "expected_decision": "REJECT",
+      "reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "expected_reason_codes": [
+        "DUPLICATE_INVOICE",
+        "PO_CLOSED"
+      ],
+      "correct": true,
+      "ledger_rows": 14,
+      "expected_ledger_rows": 14,
+      "state": {
+        "PO-1008": {
+          "po_status": "CLOSED",
+          "committed": "96000.00",
+          "available": "0.00",
+          "lines": {
+            "PO-1008-01": "30"
+          }
+        }
+      },
+      "state_correct": true
+    }
+  ]
+}

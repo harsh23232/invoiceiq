@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local config & runtime state
+.env
+storage/*.db
+storage/*.db-wal
+storage/*.db-shm
+storage/documents/
+storage/extractions/
+storage/temporary/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+
+# Case-study brief (not ours to publish)
+*Candidate Guide*.pdf
+
+# Local scratch / logs
+*.log

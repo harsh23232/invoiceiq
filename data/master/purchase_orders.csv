@@ -1,0 +1,26 @@
+po_id,vendor_id,po_date,po_status,status_reason,currency,description,subtotal,tax_amount,total_amount,amount_already_billed,department,cost_center,requester,partial_billing_allowed
+PO-0990,V-03,2026-08-20,CLOSED,,INR,Inventory module onboarding workshop,45000.00,8100.00,53100.00,45000.00,IT,CC-IT-02,Ravi Menon,false
+PO-0992,V-01,2026-09-25,CLOSED,,INR,Printer paper - Q3 replenishment,24000.00,4320.00,28320.00,24000.00,Admin,CC-ADM-01,Anita Rao,false
+PO-0995,V-04,2026-10-05,CLOSED,,INR,3-ply cartons for festive dispatch,66000.00,11880.00,77880.00,66000.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-0996,V-05,2026-09-28,CLOSED,,INR,Facility services - October 2026,165000.00,29700.00,194700.00,165000.00,Facilities,CC-FAC-05,Anita Rao,false
+PO-0999,V-01,2026-10-20,CLOSED,,INR,Whiteboard and desk accessories,30000.00,5400.00,35400.00,30000.00,Admin,CC-ADM-01,Anita Rao,false
+PO-1001,V-01,2026-11-05,OPEN,,INR,Office stationery - November,73400.00,13212.00,86612.00,0.00,Admin,CC-ADM-01,Anita Rao,true
+PO-1002,V-02,2026-10-01,PARTIALLY_BILLED,,INR,"Line-haul freight BLR-MUM, Q4 2026 (3 tranches)",150000.00,27000.00,177000.00,50000.00,Supply Chain,CC-SCM-04,Vikram Shah,true
+PO-1003,V-03,2026-10-10,OPEN,,INR,Inventory module licences and implementation,310000.00,55800.00,365800.00,0.00,IT,CC-IT-02,Ravi Menon,true
+PO-1004,V-04,2026-11-02,OPEN,,INR,Cartons and tape - November replenishment,233200.00,41976.00,275176.00,0.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-1005,V-05,2026-10-28,OPEN,,INR,Facility services - November 2026,165000.00,29700.00,194700.00,0.00,Facilities,CC-FAC-05,Anita Rao,false
+PO-1006,V-04,2026-11-08,OPEN,,INR,Bubble wrap for fragile SKUs,138000.00,24840.00,162840.00,0.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-1007,V-03,2026-11-01,OPEN,,INR,Cloud backup storage - 12 months,78000.00,14040.00,92040.00,0.00,IT,CC-IT-02,Ravi Menon,false
+PO-1008,V-01,2026-11-12,OPEN,,INR,Printer toner,96000.00,17280.00,113280.00,0.00,Admin,CC-ADM-01,Anita Rao,false
+PO-1009,V-05,2026-11-25,OPEN,,INR,Facility services - December 2026,165000.00,29700.00,194700.00,0.00,Facilities,CC-FAC-05,Anita Rao,false
+PO-1010,V-06,2026-09-15,OPEN,,INR,Warehouse LED lighting retrofit,168000.00,30240.00,198240.00,0.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-1011,V-02,2026-11-03,OPEN,,INR,"Last-mile delivery - Bengaluru, Nov 2026",72000.00,12960.00,84960.00,0.00,Supply Chain,CC-SCM-04,Vikram Shah,false
+PO-1012,V-03,2026-08-01,PARTIALLY_BILLED,,INR,Custom integration development (time and materials),500000.00,90000.00,590000.00,400000.00,IT,CC-IT-02,Ravi Menon,true
+PO-1013,V-01,2026-11-14,OPEN,,INR,LED desk lamps for new floor,100000.00,18000.00,118000.00,0.00,Admin,CC-ADM-01,Anita Rao,false
+PO-1014,V-04,2026-10-12,CLOSED,Short-closed on 2026-11-15 by Warehouse: remaining 80 rolls no longer required,INR,Stretch film for pallet wrapping,90000.00,16200.00,106200.00,54000.00,Warehouse,CC-WH-03,Suresh Kumar,true
+PO-1015,V-05,2026-11-10,OPEN,,INR,Deep cleaning - Whitefield DC,48000.00,8640.00,56640.00,0.00,Facilities,CC-FAC-05,Anita Rao,false
+PO-1016,V-05,2026-11-12,OPEN,,INR,Deep cleaning - Hoskote DC,48000.00,8640.00,56640.00,0.00,Facilities,CC-FAC-05,Anita Rao,false
+PO-1017,V-02,2026-11-18,ON_HOLD,Budget review pending - Finance hold placed 2026-11-20,INR,Cold-chain transport trial,40000.00,7200.00,47200.00,0.00,Supply Chain,CC-SCM-04,Vikram Shah,false
+PO-1018,V-04,2026-11-06,CANCELLED,Cancelled 2026-11-09: duplicate requisition,INR,Foam sheets,25500.00,4590.00,30090.00,0.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-1019,V-04,2026-11-16,OPEN,,INR,7-ply export cartons,600000.00,108000.00,708000.00,0.00,Warehouse,CC-WH-03,Suresh Kumar,false
+PO-1020,V-03,2026-11-20,OPEN,,INR,ERP implementation - phase 1,900000.00,162000.00,1062000.00,0.00,IT,CC-IT-02,Ravi Menon,false

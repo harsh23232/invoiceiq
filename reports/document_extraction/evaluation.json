@@ -1,0 +1,490 @@
+{
+  "summary": {
+    "documents": 17,
+    "completed": 17,
+    "completed_with_warnings": 0,
+    "failed": 0,
+    "digital": 16,
+    "scanned": 1,
+    "mixed": 0,
+    "avg_processing_ms_all": 70.5,
+    "avg_processing_ms_digital": 7.1,
+    "ocr_processing_ms": [
+      1086
+    ],
+    "text_coverage_found": 247,
+    "text_coverage_checked": 248,
+    "ocr_engine": {
+      "available": true,
+      "version": "5.4.0.20240606",
+      "required_languages": [
+        "eng"
+      ]
+    },
+    "limitations": [
+      "inv_06_evergreen.pdf: missing line1_description"
+    ],
+    "text_coverage_percent": 99.6
+  },
+  "documents": [
+    {
+      "filename": "inv_01_acme.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 766,
+      "words": 140,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 12,
+      "ingest_plus_process_ms": 53,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 22,
+        "found": 22,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_02_cloudnine.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 787,
+      "words": 139,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 21,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 18,
+        "found": 18,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_03_deccan.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 723,
+      "words": 129,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 9,
+      "ingest_plus_process_ms": 22,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 17,
+        "found": 17,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_04_brightpath.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 696,
+      "words": 125,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 17,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 13,
+        "found": 13,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_05_acme.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 720,
+      "words": 127,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 18,
+        "found": 18,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_06_evergreen.pdf",
+      "document_type": "SCANNED",
+      "pages": 1,
+      "extraction_method": "OCR",
+      "characters": 756,
+      "words": 127,
+      "ocr_confidence": 92.31,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 1086,
+      "ingest_plus_process_ms": 1105,
+      "preprocessing": [
+        "RENDER(300dpi)",
+        "GRAYSCALE",
+        "DESKEW(+1.40deg)",
+        "TESSERACT(psm=6,oem=1)"
+      ],
+      "ocr_attempts": [
+        {
+          "variant": "basic",
+          "psm": 6,
+          "operations": [
+            "GRAYSCALE",
+            "DESKEW(+1.40deg)"
+          ],
+          "duration_ms": 899,
+          "words": 127,
+          "mean_confidence": 92.31,
+          "quality": "GOOD",
+          "score": 92
+        }
+      ],
+      "coverage": {
+        "checked": 14,
+        "found": 13,
+        "percent": 92.9,
+        "missing": [
+          "line1_description"
+        ]
+      }
+    },
+    {
+      "filename": "inv_07_deccan.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 649,
+      "words": 117,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 12,
+        "found": 12,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_08_zenith.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 646,
+      "words": 117,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 19,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 13,
+        "found": 13,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_09_cloudnine.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 792,
+      "words": 146,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 19,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 14,
+        "found": 14,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_10_acme.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 696,
+      "words": 120,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 18,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 14,
+        "found": 14,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_11_cloudnine.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 725,
+      "words": 129,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 14,
+        "found": 14,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_12_acme.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 734,
+      "words": 130,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 14,
+        "found": 14,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_13_brightpath.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 659,
+      "words": 119,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 12,
+        "found": 12,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_14_fortline.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 697,
+      "words": 121,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 13,
+        "found": 13,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_15_deccan.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 654,
+      "words": 119,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 7,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 13,
+        "found": 13,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "inv_16_evergreen.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 714,
+      "words": 121,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 20,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 13,
+        "found": 13,
+        "percent": 100.0,
+        "missing": []
+      }
+    },
+    {
+      "filename": "resubmissions/inv_10_acme_resubmitted.pdf",
+      "document_type": "DIGITAL",
+      "pages": 1,
+      "extraction_method": "PDF_TEXT",
+      "characters": 697,
+      "words": 120,
+      "ocr_confidence": null,
+      "quality": "GOOD",
+      "status": "COMPLETED",
+      "warnings": [],
+      "processing_ms": 6,
+      "ingest_plus_process_ms": 31,
+      "preprocessing": [
+        "PYMUPDF_TEXT_LAYER",
+        "READING_ORDER_RECONSTRUCTION",
+        "LIGHT_CLEAN"
+      ],
+      "ocr_attempts": [],
+      "coverage": {
+        "checked": 14,
+        "found": 14,
+        "percent": 100.0,
+        "missing": []
+      }
+    }
+  ]
+}

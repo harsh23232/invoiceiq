@@ -1,0 +1,271 @@
+{
+  "description": "Stateful sequences. Before each sequence copy data/master to a fresh runtime store; never write to data/master. Files are relative to data/invoices.",
+  "initial_state": {
+    "base": "seed",
+    "history_rows": 11
+  },
+  "sequences": [
+    {
+      "sequence_id": "SEQ-A",
+      "name": "Duplicate prevention",
+      "steps": [
+        {
+          "step": 1,
+          "input": {
+            "file": "inv_01_acme.pdf"
+          },
+          "expected_decision": "APPROVE",
+          "expected_reason_codes": [
+            "ALL_CHECKS_PASSED"
+          ],
+          "history_rows_after": 12,
+          "expected_state": {
+            "PO-1001": {
+              "amount_already_billed": "73400.00",
+              "available_balance": "0.00",
+              "po_status": "CLOSED",
+              "line_billed_qty": {
+                "PO-1001-01": "200",
+                "PO-1001-02": "40",
+                "PO-1001-03": "25"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "input": {
+            "file": "inv_01_acme.pdf"
+          },
+          "expected_decision": "REJECT",
+          "expected_reason_codes": [
+            "DUPLICATE_INVOICE",
+            "PO_CLOSED"
+          ],
+          "history_rows_after": 13,
+          "expected_state": {
+            "PO-1001": {
+              "amount_already_billed": "73400.00",
+              "available_balance": "0.00",
+              "po_status": "CLOSED",
+              "line_billed_qty": {
+                "PO-1001-01": "200",
+                "PO-1001-02": "40",
+                "PO-1001-03": "25"
+              }
+            }
+          },
+          "assert": "PO-1001 balance is deducted once only (73,400 not 1,46,800); same file hash and same number/date/total both identify the duplicate"
+        }
+      ]
+    },
+    {
+      "sequence_id": "SEQ-B",
+      "name": "Partial billing",
+      "steps": [
+        {
+          "step": 1,
+          "input": {
+            "file": "inv_04_brightpath.pdf"
+          },
+          "expected_decision": "APPROVE",
+          "expected_reason_codes": [
+            "VALID_PARTIAL_INVOICE"
+          ],
+          "history_rows_after": 12,
+          "expected_state": {
+            "PO-1002": {
+              "amount_already_billed": "100000.00",
+              "available_balance": "50000.00",
+              "po_status": "PARTIALLY_BILLED",
+              "line_billed_qty": {
+                "PO-1002-01": "2"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "input": {
+            "inline": {
+              "invoice_number_raw": "BPL/INV/2026/1240",
+              "invoice_date": "2026-11-27",
+              "vendor_name_raw": "BrightPath Logistics LLP",
+              "gstin": "27AAQFB7720L1ZZ",
+              "po_reference_raw": "PO-1002",
+              "currency": "INR",
+              "bank_name": "ICICI Bank",
+              "bank_account_number": "001205004567",
+              "bank_ifsc": "ICIC0000012",
+              "tax_inclusive": false,
+              "tax_type": "IGST",
+              "tax_components": [
+                {
+                  "type": "IGST",
+                  "rate": "18.00",
+                  "amount": "18000.00"
+                }
+              ],
+              "subtotal": "100000.00",
+              "tax_amount": "18000.00",
+              "grand_total": "118000.00",
+              "line_items": [
+                {
+                  "description": "Line-haul freight BLR-MUM - Tranches 3 and 4",
+                  "hsn_sac": "9965",
+                  "quantity": "2",
+                  "unit_of_measure": "tranche",
+                  "unit_price": "50000.00",
+                  "tax_rate": null,
+                  "amount": "100000.00"
+                }
+              ]
+            }
+          },
+          "expected_decision": "HOLD",
+          "expected_reason_codes": [
+            "PO_BALANCE_EXCEEDED",
+            "QUANTITY_EXCEEDED"
+          ],
+          "history_rows_after": 13,
+          "expected_state": {
+            "PO-1002": {
+              "amount_already_billed": "100000.00",
+              "available_balance": "50000.00",
+              "po_status": "PARTIALLY_BILLED",
+              "line_billed_qty": {
+                "PO-1002-01": "2"
+              }
+            }
+          },
+          "assert": "Held amount (1,00,000) does not consume the remaining 50,000"
+        },
+        {
+          "step": 3,
+          "input": {
+            "inline": {
+              "invoice_number_raw": "BPL/INV/2026/1252",
+              "invoice_date": "2026-11-28",
+              "vendor_name_raw": "BrightPath Logistics LLP",
+              "gstin": "27AAQFB7720L1ZZ",
+              "po_reference_raw": "PO-1002",
+              "currency": "INR",
+              "bank_name": "ICICI Bank",
+              "bank_account_number": "001205004567",
+              "bank_ifsc": "ICIC0000012",
+              "tax_inclusive": false,
+              "tax_type": "IGST",
+              "tax_components": [
+                {
+                  "type": "IGST",
+                  "rate": "18.00",
+                  "amount": "9000.00"
+                }
+              ],
+              "subtotal": "50000.00",
+              "tax_amount": "9000.00",
+              "grand_total": "59000.00",
+              "line_items": [
+                {
+                  "description": "Line-haul freight BLR-MUM - Tranche 3 of 3",
+                  "hsn_sac": "9965",
+                  "quantity": "1",
+                  "unit_of_measure": "tranche",
+                  "unit_price": "50000.00",
+                  "tax_rate": null,
+                  "amount": "50000.00"
+                }
+              ]
+            }
+          },
+          "expected_decision": "APPROVE",
+          "expected_reason_codes": [
+            "ALL_CHECKS_PASSED"
+          ],
+          "history_rows_after": 14,
+          "expected_state": {
+            "PO-1002": {
+              "amount_already_billed": "150000.00",
+              "available_balance": "0.00",
+              "po_status": "CLOSED",
+              "line_billed_qty": {
+                "PO-1002-01": "3"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "sequence_id": "SEQ-C",
+      "name": "Corrected invoice",
+      "steps": [
+        {
+          "step": 1,
+          "input": {
+            "file": "inv_10_acme.pdf"
+          },
+          "expected_decision": "HOLD",
+          "expected_reason_codes": [
+            "INVOICE_TOTAL_MISMATCH"
+          ],
+          "history_rows_after": 12,
+          "expected_state": {
+            "PO-1008": {
+              "amount_already_billed": "0.00",
+              "available_balance": "96000.00",
+              "po_status": "OPEN",
+              "line_billed_qty": {
+                "PO-1008-01": "0"
+              }
+            }
+          }
+        },
+        {
+          "step": 2,
+          "input": {
+            "file": "resubmissions/inv_10_acme_resubmitted.pdf"
+          },
+          "expected_decision": "APPROVE_WITH_NOTE",
+          "expected_reason_codes": [
+            "CORRECTED_RESUBMISSION"
+          ],
+          "history_rows_after": 13,
+          "expected_state": {
+            "PO-1008": {
+              "amount_already_billed": "96000.00",
+              "available_balance": "0.00",
+              "po_status": "CLOSED",
+              "line_billed_qty": {
+                "PO-1008-01": "30"
+              }
+            }
+          },
+          "assert": "Same number as the HELD step-1 row: validated afresh, not rejected as a duplicate"
+        },
+        {
+          "step": 3,
+          "input": {
+            "file": "resubmissions/inv_10_acme_resubmitted.pdf"
+          },
+          "expected_decision": "REJECT",
+          "expected_reason_codes": [
+            "DUPLICATE_INVOICE",
+            "PO_CLOSED"
+          ],
+          "history_rows_after": 14,
+          "expected_state": {
+            "PO-1008": {
+              "amount_already_billed": "96000.00",
+              "available_balance": "0.00",
+              "po_status": "CLOSED",
+              "line_billed_qty": {
+                "PO-1008-01": "30"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

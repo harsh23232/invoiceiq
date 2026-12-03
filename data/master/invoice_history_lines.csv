@@ -1,0 +1,15 @@
+invoice_history_line_id,invoice_id,po_line_id,description,billed_quantity,unit_price,subtotal,tax_amount,total_amount
+HL-0001,H-0001,PO-0990-01,Inventory module - onboarding workshop,1,45000.00,45000.00,8100.00,53100.00
+HL-0002,H-0002,PO-1012-01,Custom integration development - Sep 2026,200,1000.00,200000.00,36000.00,236000.00
+HL-0003,H-0003,PO-0992-01,Printer paper A4 75gsm (ream),100,240.00,24000.00,4320.00,28320.00
+HL-0004,H-0004,PO-1002-01,Line-haul freight BLR-MUM - Tranche 1 of 3,1,50000.00,50000.00,9000.00,59000.00
+HL-0005,H-0005,PO-0996-01,Integrated facility management services - October 2026 (allocated),1,85000.00,85000.00,15300.00,100300.00
+HL-0006,H-0005,PO-0996-02,Integrated facility management services - October 2026 (allocated),1,62000.00,62000.00,11160.00,73160.00
+HL-0007,H-0005,PO-0996-03,Integrated facility management services - October 2026 (allocated),1,18000.00,18000.00,3240.00,21240.00
+HL-0008,H-0006,PO-0995-01,Corrugated boxes 3-ply 12x10x8,3000,22.00,66000.00,11880.00,77880.00
+HL-0009,H-0007,PO-1014-01,Stretch film roll 500mm x 23mic,120,450.00,54000.00,9720.00,63720.00
+HL-0010,H-0008,PO-1012-01,Custom integration development - Oct 2026,200,1000.00,200000.00,36000.00,236000.00
+HL-0011,H-0009,PO-0995-01,Corrugated boxes 3-ply 12x10x8,500,22.00,11000.00,1980.00,12980.00
+HL-0012,H-0010,PO-0999-01,Whiteboard markers (box of 10),100,150.00,15000.00,2700.00,17700.00
+HL-0013,H-0010,PO-0999-02,Desk organisers,40,375.00,15000.00,2700.00,17700.00
+HL-0014,H-0011,PO-1012-01,Custom integration development - Nov 2026,120,1100.00,132000.00,23760.00,155760.00

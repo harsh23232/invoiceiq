@@ -1,0 +1,133 @@
+{
+  "summary": {
+    "provider": "gemini",
+    "invoices": 3,
+    "is_ai": true,
+    "key_fields_found": "18/18",
+    "vendor_accuracy": "3/3",
+    "po_accuracy": "3/3",
+    "decision_accuracy": "3/3",
+    "reason_code_exact": "3/3",
+    "technical_failures": [],
+    "note": "Layouts the extractor was never built against; expected outcomes are test inputs only."
+  },
+  "invoices": [
+    {
+      "file": "U1_deccan_tally_style.pdf",
+      "why": "Unseen accounting-software layout; full billing of PO-1019 at PO price; inter-state IGST 18%.",
+      "run_status": "COMPLETED",
+      "provider": "gemini",
+      "extraction_method": "PDF_TEXT+gemini",
+      "duration_ms": 3732,
+      "fields": {
+        "invoice_number": "DPI/2026-27/1188",
+        "invoice_date": "2026-11-28",
+        "vendor_gstin": "36AAHFD2264Q1Z0",
+        "po_reference": "PO-1019",
+        "subtotal": "600000.00",
+        "grand_total": "708000.00"
+      },
+      "parties": {
+        "vendor_name": "Deccan Packaging Industries",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0"
+      },
+      "fields_found": 6,
+      "line_items": 1,
+      "vendor_id": "V-04",
+      "po_id": "PO-1019",
+      "decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "error": null,
+      "grand_total_correct": true,
+      "vendor_correct": true,
+      "po_correct": true,
+      "decision_correct": true,
+      "codes_correct": true
+    },
+    {
+      "file": "U2_evergreen_phone_scan.pdf",
+      "why": "Rotated, noisy image-only photo of an itemised invoice; three lines match PO-1009 exactly.",
+      "run_status": "COMPLETED",
+      "provider": "gemini",
+      "extraction_method": "OCR+gemini",
+      "duration_ms": 5852,
+      "fields": {
+        "invoice_number": "EFS/DEC/2026/014",
+        "invoice_date": "2026-12-01",
+        "vendor_gstin": "29AAECE8842R1ZP",
+        "po_reference": "PO-1009",
+        "subtotal": "165000.00",
+        "grand_total": "194700.00"
+      },
+      "parties": {
+        "vendor_name": "Evergreen Facility Services Pvt Ltd",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": null
+      },
+      "fields_found": 6,
+      "line_items": 3,
+      "vendor_id": "V-05",
+      "po_id": "PO-1009",
+      "decision": "APPROVE",
+      "reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "error": null,
+      "grand_total_correct": true,
+      "vendor_correct": true,
+      "po_correct": true,
+      "decision_correct": true,
+      "codes_correct": true
+    },
+    {
+      "file": "U3_cloudnine_statement.pdf",
+      "why": "Statement layout; everything matches PO-1020 but the grand total exceeds the 10L auto-approval limit.",
+      "run_status": "COMPLETED",
+      "provider": "gemini",
+      "extraction_method": "PDF_TEXT+gemini",
+      "duration_ms": 3250,
+      "fields": {
+        "invoice_number": "CN-ERP-2026-031",
+        "invoice_date": "2026-11-29",
+        "vendor_gstin": "29AADCC5518P1Z5",
+        "po_reference": "PO-1020",
+        "subtotal": "900000.00",
+        "grand_total": "1062000.00"
+      },
+      "parties": {
+        "vendor_name": "Cloudnine Software Solutions Pvt Ltd",
+        "buyer_name": "Kestrel Home Retail Pvt Ltd",
+        "buyer_gstin": "29AAKCK4821M1Z0"
+      },
+      "fields_found": 6,
+      "line_items": 1,
+      "vendor_id": "V-03",
+      "po_id": "PO-1020",
+      "decision": "HOLD",
+      "reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "error": null,
+      "grand_total_correct": true,
+      "vendor_correct": true,
+      "po_correct": true,
+      "decision_correct": true,
+      "codes_correct": true
+    }
+  ]
+}

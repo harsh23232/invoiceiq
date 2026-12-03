@@ -1,0 +1,38 @@
+{
+  "note": "TEST INPUT ONLY. Never read by the application. Expected outcomes for invoices in layouts the system was not built against.",
+  "invoices": [
+    {
+      "file": "U1_deccan_tally_style.pdf",
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_vendor_id": "V-04",
+      "expected_po_id": "PO-1019",
+      "grand_total": "708000.00",
+      "why": "Unseen accounting-software layout; full billing of PO-1019 at PO price; inter-state IGST 18%."
+    },
+    {
+      "file": "U2_evergreen_phone_scan.pdf",
+      "expected_decision": "APPROVE",
+      "expected_reason_codes": [
+        "ALL_CHECKS_PASSED"
+      ],
+      "expected_vendor_id": "V-05",
+      "expected_po_id": "PO-1009",
+      "grand_total": "194700.00",
+      "why": "Rotated, noisy image-only photo of an itemised invoice; three lines match PO-1009 exactly."
+    },
+    {
+      "file": "U3_cloudnine_statement.pdf",
+      "expected_decision": "HOLD",
+      "expected_reason_codes": [
+        "APPROVAL_LIMIT_EXCEEDED"
+      ],
+      "expected_vendor_id": "V-03",
+      "expected_po_id": "PO-1020",
+      "grand_total": "1062000.00",
+      "why": "Statement layout; everything matches PO-1020 but the grand total exceeds the 10L auto-approval limit."
+    }
+  ]
+}

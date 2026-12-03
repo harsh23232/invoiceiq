@@ -1,0 +1,20 @@
+# Render Blueprint: New > Blueprint > select this repository.
+services:
+  - type: web
+    name: invoiceiq
+    runtime: docker
+    plan: free            # free: sleeps when idle and resets data on restart; "starter" + a disk keeps data
+    healthCheckPath: /api/health
+    envVars:
+      - key: INVOICEIQ_LLM_PROVIDER
+        value: auto        # gemini if GEMINI_API_KEY is set, else openai, else the rules extractor
+      - key: GEMINI_API_KEY
+        sync: false        # set in the Render dashboard; never committed
+      - key: INVOICEIQ_GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: INVOICEIQ_ACCESS_PASSWORD
+        sync: false        # HTTP Basic password for the public demo URL (user "demo")
+      - key: INVOICEIQ_MAX_CONCURRENT_RUNS
+        value: "2"

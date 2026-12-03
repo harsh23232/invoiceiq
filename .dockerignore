@@ -1,0 +1,16 @@
+**/node_modules
+frontend/dist
+**/__pycache__
+**/.pytest_cache
+storage
+.env
+*.db
+*.db-wal
+*.db-shm
+.vscode
+.idea
+*.pdf.tmp
+ASA Case Study*.pdf
+# test answer keys never ship in the runtime image (the evaluation page reads reports/ only)
+data/tests
+demo_inputs/expected_unseen.json
